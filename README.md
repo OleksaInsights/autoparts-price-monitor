@@ -54,8 +54,13 @@ python src/report.py
 
 ## Status values in raw_prices.csv
 
-`ok` price found · `not_found` page opened but no price · `wrong_product` the page shows a
-different EAN · `no_product_page` no product page known for this shop/EAN ·
-`robots_disallowed` page closed to robots · `blocked` shop refused the robot ·
-`paused_after_block` skipped for ~24 h after a block · `page_gone` product page removed ·
+`ok` price found · 
+`not_found` page opened but no price · 
+`wrong_product` the page shows a
+different EAN · 
+`no_product_page` no product page known for this shop/EAN ·
+`robots_disallowed` page closed to robots · 
+`blocked` shop refused the robot ·
+`paused_after_block` skipped for ~24 h after a block · 
+`page_gone` product page removed ·
 `http_error` / `error: …` technical problem
