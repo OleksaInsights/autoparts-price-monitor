@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-parts price monitor</title>
+<style>
+ body{font-family:system-ui,Arial,sans-serif;margin:24px;color:#1d2a33;max-width:1400px}
+ h1{margin-bottom:4px} .sub{color:#5b6b75;margin-top:0}
+ .kpis{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+ .kpi{border:1px solid #dde3e7;border-radius:8px;padding:12px 16px;min-width:160px}
+ .kpi b{display:block;font-size:24px}
+ .wrap{overflow-x:auto} table.t{border-collapse:collapse;font-size:13px}
+ .t th,.t td{padding:6px 10px;border-bottom:1px solid #e6ebee;text-align:right;white-space:nowrap}
+ .t th{background:#f3f6f8;position:sticky;top:0} .t td:nth-child(2){text-align:left}
+ img{max-width:100%;height:auto}
+</style></head><body>
+<h1>Auto-parts price monitor</h1>
+<p class="sub">Last update: 07.12.2026 22:27 (Vienna time) · 16 products · 3 shops with prices · Prices incl. 20% VAT, without shipping</p>
+<div class="kpis">
+ <div class="kpi">Price changes since last run<b>0</b></div>
+ <div class="kpi">Average spread cheapest vs. dearest<b>40.9%</b></div>
+ <div class="kpi">Cheapest shop most often<b>autoteile-store.at</b></div>
+</div>
+<h2>Price changes since the last run</h2>
+<div class="wrap"><p>No price changes.</p></div>
+<h2>Latest prices (€)</h2>
+<div class="wrap"><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>EAN</th>
+      <th>Product</th>
+      <th>Cheapest shop</th>
+      <th>Lowest €</th>
+      <th>Highest €</th>
+      <th>Spread %</th>
+      <th>Shops with price</th>
+      <th>atp-autoteile.at</th>
+      <th>autoteile-direkt.at</th>
+      <th>autoteile-store.at</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>3165143614037</td>
+      <td>BOSCH 3397118911 - Wischerblatt Aerotwin Retro Spoiler AR653S</td>
+      <td>autoteile-store.at</td>
+      <td>18.24</td>
+      <td>21.39</td>
+      <td>17.30</td>
+      <td>2</td>
+      <td>21.39</td>
+      <td>–</td>
+      <td>18.24</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>4011558026776</td>
+      <td>MANN-FILTER CUK 26 009 - Filter, Innenraumluft</td>
+      <td>autoteile-store.at</td>
+      <td>13.12</td>
+      <td>19.75</td>
+      <td>50.50</td>
+      <td>3</td>
+      <td>13.79</td>
+      <td>19.75</td>
+      <td>13.12</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>4011558044138</td>
+      <td>MANN-FILTER HU 7020 z - Ölfilter</td>
+      <td>autoteile-store.at</td>
+      <td>9.00</td>
+      <td>11.65</td>
+      <td>29.40</td>
+      <td>3</td>
+      <td>10.04</td>
+      <td>11.65</td>
+      <td>9.00</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4011558298500</td>
+      <td>MANN-FILTER HU 615/3 x - Ölfilter</td>
+      <td>autoteile-store.at</td>
+      <td>7.08</td>
+      <td>8.95</td>
+      <td>26.40</td>
+      <td>3</td>
+      <td>7.19</td>
+      <td>8.95</td>
+      <td>7.08</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>4040074091012</td>
+      <td>100 610 0014/HD MEYLE 17 308 104HD Querlenkerlager Vorderachse</td>
+      <td>autoteile-store.at</td>
+      <td>26.69</td>
+      <td>50.69</td>
+      <td>89.90</td>
+      <td>3</td>
+      <td>50.69</td>
+      <td>34.16</td>
+      <td>26.69</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>4040074147313</td>
+      <td>116 050 0079/S MEYLE 12 304 160 Querlenker Hinterachse links/rechts</td>
+      <td>autoteile-store.at</td>
+      <td>51.91</td>
+      <td>75.55</td>
+      <td>45.50</td>
+      <td>3</td>
+      <td>56.99</td>
+      <td>75.55</td>
+      <td>51.91</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>4040074231302</td>
+      <td>116 060 0063/HD MEYLE 17 307 081HD Stabilisator Vorderachse links/rechts</td>
+      <td>autoteile-store.at</td>
+      <td>16.54</td>
+      <td>34.27</td>
+      <td>107.20</td>
+      <td>3</td>
+      <td>34.27</td>
+      <td>23.36</td>
+      <td>16.54</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>4047025144681</td>
+      <td>BOSCH 3397007863 - Wischerblatt Aerotwin Spoiler A863S</td>
+      <td>autoteile-store.at</td>
+      <td>16.48</td>
+      <td>19.19</td>
+      <td>16.40</td>
+      <td>2</td>
+      <td>19.19</td>
+      <td>–</td>
+      <td>16.48</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>4100420037078</td>
+      <td>LIQUI MOLY 3707 - 5 L Top Tec 4200 5W-30</td>
+      <td>atp-autoteile.at</td>
+      <td>60.04</td>
+      <td>104.16</td>
+      <td>73.50</td>
+      <td>3</td>
+      <td>60.04</td>
+      <td>67.45</td>
+      <td>104.16</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>4100420207815</td>
+      <td>LIQUI MOLY 20781 - 5 L Top Tec 6200 0W-20</td>
+      <td>autoteile-direkt.at</td>
+      <td>85.46</td>
+      <td>110.70</td>
+      <td>29.50</td>
+      <td>3</td>
+      <td>99.73</td>
+      <td>85.46</td>
+      <td>110.70</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>5400608697513</td>
+      <td>GATES KP55678XS-1 - Wasserpumpe + Zahnriemensatz</td>
+      <td>autoteile-store.at</td>
+      <td>200.98</td>
+      <td>215.99</td>
+      <td>7.50</td>
+      <td>2</td>
+      <td>215.99</td>
+      <td>–</td>
+      <td>200.98</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>5414465463372</td>
+      <td>GATES KP25649XS-1 - Wasserpumpe + Zahnriemensatz</td>
+      <td>atp-autoteile.at</td>
+      <td>130.99</td>
+      <td>158.36</td>
+      <td>20.90</td>
+      <td>3</td>
+      <td>130.99</td>
+      <td>158.36</td>
+      <td>151.78</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>7316577429971</td>
+      <td>SKF Spannrollensatz mit Wasserpumpe VKMC 01278</td>
+      <td>atp-autoteile.at</td>
+      <td>166.04</td>
+      <td>214.15</td>
+      <td>29.00</td>
+      <td>3</td>
+      <td>166.04</td>
+      <td>214.15</td>
+      <td>186.84</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>8020584018286</td>
+      <td>BREMBO 09.9772.11 - Bremsscheibe - PRIME LINE - UV Coated</td>
+      <td>autoteile-store.at</td>
+      <td>44.40</td>
+      <td>58.46</td>
+      <td>31.70</td>
+      <td>3</td>
+      <td>46.34</td>
+      <td>58.46</td>
+      <td>44.40</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>8020584024287</td>
+      <td>BREMBO 09.9145.11 - Bremsscheibe belüftet vorne</td>
+      <td>atp-autoteile.at</td>
+      <td>38.22</td>
+      <td>39.64</td>
+      <td>3.70</td>
+      <td>2</td>
+      <td>38.22</td>
+      <td>–</td>
+      <td>39.64</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>8020584031483</td>
+      <td>BREMBO 08.B413.11 - 2x Coated Disc Bremsscheibe Hinten Voll</td>
+      <td>autoteile-store.at</td>
+      <td>28.56</td>
+      <td>50.23</td>
+      <td>75.90</td>
+      <td>3</td>
+      <td>50.23</td>
+      <td>35.95</td>
+      <td>28.56</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Price index by shop</h2>
+<img src="price_index.png" alt="Price index by shop">
+<h2>Data coverage in the last run</h2>
+<p class="sub">ok = price found · blocked/paused = shop refused our robot · no_product_page = product not found in that shop · robots_disallowed = page closed to robots</p>
+<div class="wrap"><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>status</th>
+      <th>no_product_page</th>
+      <th>not_found</th>
+      <th>ok</th>
+    </tr>
+    <tr>
+      <th>shop</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>atp-autoteile.at</th>
+      <td>0</td>
+      <td>2</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <th>auto-doc.at</th>
+      <td>18</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>autoersatzteile24.at</th>
+      <td>18</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>autoteile-direkt.at</th>
+      <td>0</td>
+      <td>6</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>autoteile-store.at</th>
+      <td>0</td>
+      <td>2</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <th>kfzteile24.at</th>
+      <td>18</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>motointegrator.at</th>
+      <td>18</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>pkwteile.at</th>
+      <td>18</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>puch.at</th>
+      <td>18</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>tarostrade.at</th>
+      <td>18</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>teile-direkt.at</th>
+      <td>18</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><a href="latest_prices.xlsx">Download the Excel file</a></p>
+</body></html>
