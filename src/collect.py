@@ -1,9 +1,13 @@
 """Collect auto-part prices by EAN, twice a day.
 
 Two kinds of shops (see config/shops.json):
-  mode "search":  the shop's own search page is open to robots -> search by EAN.
+  mode "search":  the shop's own search page is open to robots. The robot searches the
+                  EAN; if the shop finds nothing, it searches the manufacturer part
+                  number and accepts only a result whose name shows that part number.
   mode "product": the search page is closed -> visit the product page found by
                   discover.py (config/product_urls.csv), which robots.txt allows.
+
+Prices are stored per piece: a "2x ..." pack price is divided by 2 (pack_qty column).
 
 Run:  python src/collect.py
 Each run appends one row per shop x EAN to data/raw_prices.csv.
@@ -12,28 +16,36 @@ import csv
 import json
 import time
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 
+import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
 from common import (BLOCK_FILE, PRODUCT_URLS_FILE, RAW_FILE, TIMEOUT_SECONDS, Robots,
-                    load_eans, load_shops, new_session, parse_price)
+                    compact, ean_is_valid, load_products, load_shops, new_session,
+                    pack_quantity, parse_price)
 
 DELAY_SECONDS = 4        # pause between two visits to the same shop: be polite
 BLOCK_PAUSE_HOURS = 23   # after a block, wait ~1 day (23 h so the same-time run next day retries)
 BLOCK_CODES = (401, 403, 429, 503)
 
-COLUMNS = ["run_time_utc", "shop", "mode", "ean", "status", "http_status", "product_name",
-           "price_text", "price_eur", "delivery_text", "ean_on_page", "product_url"]
+COLUMNS = ["run_time_utc", "shop", "mode", "ean", "status", "matched_by", "http_status",
+           "product_name", "price_text", "pack_qty", "price_pack_eur", "price_eur",
+           "delivery_text", "ean_on_page", "product_url"]
 
 
-# ---------- reading a page ----------
+class Blocked(Exception):
+    pass
 
-def css(soup, selector, attribute=None):
+
+# ---------- reading pages ----------
+
+def css(node, selector, attribute=None):
     """Text (or attribute) of the first element matching a CSS selector."""
     if not selector:
         return ""
-    el = soup.select_one(selector)
+    el = node.select_one(selector)
     if el is None:
         return ""
     if attribute:
@@ -69,50 +81,126 @@ def product_data(soup):
     return None
 
 
-# ---------- visiting one page ----------
+def fetch(session, url):
+    """Open a page. Returns the response, or raises Blocked."""
+    r = session.get(url, timeout=TIMEOUT_SECONDS)
+    if r.status_code in BLOCK_CODES:
+        raise Blocked(r.status_code)
+    return r
 
-def visit(session, shop, ean, url):
-    """Open one page and read price, name, delivery. Returns (row, blocked)."""
-    row = {"shop": shop["name"], "mode": shop["mode"], "ean": ean, "product_url": url}
+
+def set_price(row, price_text, name):
+    """Store pack price and price per piece."""
+    pack_price = parse_price(price_text)
+    qty = pack_quantity(name)
+    row["price_text"] = price_text
+    row["pack_qty"] = qty
+    row["price_pack_eur"] = pack_price if pack_price is not None else ""
+    row["price_eur"] = round(pack_price / qty, 2) if pack_price is not None else ""
+    return pack_price is not None
+
+
+# ---------- search-mode shops ----------
+
+def pick_item(shop, soup, product, by):
+    """Choose the right result on a search page.
+
+    by == "ean":         the shop matched the EAN itself; prefer a result showing the part
+                         number, and a single piece over a multi-pack.
+    by == "part_number": accept only results whose name contains the part number.
+    """
+    items = soup.select(shop["item_selector"]) if shop.get("item_selector") else [soup]
+    pn = compact(product["part_number"])
+    candidates = []
+    for it in items:
+        name = css(it, shop.get("name_selector"))
+        price_text = css(it, shop.get("price_selector"), shop.get("price_attribute"))
+        if not name or parse_price(price_text) is None:
+            continue
+        shows_pn = bool(pn) and pn in compact(name)
+        if by == "part_number" and not shows_pn:
+            continue
+        brand_ok = not product["brand"] or compact(product["brand"])[:4] in compact(name)
+        if by == "part_number" and not brand_ok:
+            continue
+        candidates.append((not shows_pn, pack_quantity(name) > 1, it, name, price_text))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda c: (c[0], c[1]))      # part number shown first, single pieces first
+    _, _, it, name, price_text = candidates[0]
+    return it, name, price_text
+
+
+def collect_search(session, robots, shop, product):
+    row = {"shop": shop["name"], "mode": "search", "ean": product["ean"]}
+    queries = []
+    if ean_is_valid(product["ean"]):
+        queries.append(("ean", product["ean"]))
+    if product["part_number"]:
+        queries.append(("part_number", product["part_number"]))
+    if not queries:
+        row["status"] = "invalid_ean"          # wrong EAN and no part number: nothing to search
+        return row
+
+    for i, (by, q) in enumerate(queries):
+        url = shop["search_url"].replace("{q}", quote(q, safe=""))
+        if not robots.allows(url):
+            row["status"] = "robots_disallowed"
+            continue
+        if i:
+            time.sleep(DELAY_SECONDS)
+        try:
+            r = fetch(session, url)
+        except requests.RequestException as e:
+            row.update(status=f"error: {type(e).__name__}", product_url=url)
+            return row
+        row["http_status"] = r.status_code
+        if r.status_code != 200:
+            row.update(status="http_error", product_url=url)
+            continue
+        soup = BeautifulSoup(r.text, "html.parser")
+        hit = pick_item(shop, soup, product, by)
+        if hit:
+            it, name, price_text = hit
+            row.update(product_url=r.url, product_name=name, matched_by=by,
+                       delivery_text=css(it, shop.get("delivery_selector")),
+                       ean_on_page="yes" if product["ean"] in r.text else "no")
+            row["status"] = "ok" if set_price(row, price_text, name) else "not_found"
+            return row
+        row.update(status="not_found", product_url=r.url)
+    return row
+
+
+# ---------- product-mode shops ----------
+
+def collect_product(session, shop, product, url):
+    ean = product["ean"]
+    row = {"shop": shop["name"], "mode": "product", "ean": ean, "product_url": url,
+           "matched_by": "product_page"}
     try:
-        r = session.get(url, timeout=TIMEOUT_SECONDS)
+        r = fetch(session, url)
     except requests.RequestException as e:
         row["status"] = f"error: {type(e).__name__}"
-        return row, False
+        return row
     row["http_status"] = r.status_code
-    if r.status_code in BLOCK_CODES:
-        row["status"] = "blocked"
-        return row, True
     if r.status_code == 404:
         row["status"] = "page_gone"          # product page removed: discover.py will look again
-        return row, False
+        return row
     if r.status_code != 200:
         row["status"] = "http_error"
-        return row, False
-
+        return row
     soup = BeautifulSoup(r.text, "html.parser")
-    row["product_url"] = r.url
-    row["ean_on_page"] = "yes" if ean in r.text else "no"
-
-    if shop["mode"] == "search":
-        row["product_name"] = css(soup, shop.get("name_selector"))
-        row["price_text"] = css(soup, shop.get("price_selector"), shop.get("price_attribute"))
-        row["delivery_text"] = css(soup, shop.get("delivery_selector"))
-    else:
-        data = product_data(soup) or {}
-        row["product_name"] = data.get("name", "") or css(soup, "h1")
-        row["price_text"] = data.get("price", "") or css(soup, shop.get("price_selector"))
-        row["delivery_text"] = data.get("availability", "")
-        if data.get("gtin"):
-            row["ean_on_page"] = "yes" if data["gtin"] == ean else "no"
-        if data.get("gtin") and data["gtin"] != ean:
+    data = product_data(soup) or {}
+    name = data.get("name", "") or css(soup, "h1")
+    row.update(product_url=r.url, product_name=name, delivery_text=data.get("availability", ""),
+               ean_on_page="yes" if ean in r.text else "no")
+    if data.get("gtin"):
+        row["ean_on_page"] = "yes" if data["gtin"] == ean else "no"
+        if data["gtin"] != ean:
             row["status"] = "wrong_product"
-            return row, False
-
-    price = parse_price(row.get("price_text"))
-    row["price_eur"] = price if price is not None else ""
-    row["status"] = "ok" if price is not None else "not_found"
-    return row, False
+            return row
+    row["status"] = "ok" if set_price(row, data.get("price", ""), name) else "not_found"
+    return row
 
 
 # ---------- the run ----------
@@ -124,8 +212,25 @@ def load_product_urls():
         return {(r["shop"], r["ean"]): r["url"] for r in csv.DictReader(f)}
 
 
+def save_rows(rows):
+    """Append rows; if the file has older columns, rewrite it with the new ones first."""
+    RAW_FILE.parent.mkdir(exist_ok=True)
+    if RAW_FILE.exists():
+        with RAW_FILE.open(encoding="utf-8") as f:
+            header = next(csv.reader(f), [])
+        if header != COLUMNS:
+            old = pd.read_csv(RAW_FILE, dtype=str)
+            old.reindex(columns=COLUMNS).to_csv(RAW_FILE, index=False)
+    new_file = not RAW_FILE.exists()
+    with RAW_FILE.open("a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
+        if new_file:
+            w.writeheader()
+        w.writerows(rows)
+
+
 def main():
-    shops, eans = load_shops(), load_eans()
+    shops, products = load_shops(), load_products()
     product_urls = load_product_urls()
     now = datetime.now(timezone.utc)
     run_time = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -136,49 +241,44 @@ def main():
     rows = []
     for shop in shops:
         name = shop["name"]
-        mark = lambda status, ean: {"shop": name, "mode": shop["mode"], "ean": ean, "status": status}
+        mark = lambda status, p: {"shop": name, "mode": shop["mode"], "ean": p["ean"], "status": status}
 
         # 1. Did this shop block us in the last 23 hours? Leave it alone this run.
         until = blocks.get(name)
         if until and now < datetime.fromisoformat(until):
             print(f"{name}: paused after a block until {until}")
-            rows += [mark("paused_after_block", e) for e in eans]
+            rows += [mark("paused_after_block", p) for p in products]
             continue
         blocks.pop(name, None)
 
-        # 2. Which page do we open for each EAN?
-        for i, ean in enumerate(eans):
-            if shop["mode"] == "search":
-                url = shop["search_url"].replace("{ean}", ean)
-            else:
-                url = product_urls.get((name, ean))
-                if not url:
-                    rows.append(mark("no_product_page", ean))   # not sold there, or not found yet
-                    continue
-            if not robots.allows(url):
-                rows.append(mark("robots_disallowed", ean))
-                continue
-
-            row, blocked = visit(session, shop, ean, url)
-            rows.append(row)
-            print(f"{name:22} {ean:14} {row['status']:16} {row.get('price_eur', '')}")
-            if blocked:
+        for i, product in enumerate(products):
+            try:
+                if shop["mode"] == "search":
+                    row = collect_search(session, robots, shop, product)
+                else:
+                    url = product_urls.get((name, product["ean"]))
+                    if not url:
+                        rows.append(mark("no_product_page", product))
+                        continue
+                    if not robots.allows(url):
+                        rows.append(mark("robots_disallowed", product))
+                        continue
+                    row = collect_product(session, shop, product, url)
+            except Blocked as code:
+                rows.append({**mark("blocked", product), "http_status": str(code)})
                 blocks[name] = (now + timedelta(hours=BLOCK_PAUSE_HOURS)).isoformat(timespec="minutes")
-                print(f"{name}: blocked - paused until {blocks[name]} UTC")
-                rows += [mark("paused_after_block", e) for e in eans[i + 1:]]
+                print(f"{name}: blocked ({code}) - paused until {blocks[name]} UTC")
+                rows += [mark("paused_after_block", p) for p in products[i + 1:]]
                 break
+            rows.append(row)
+            print(f"{name:22} {product['ean']:14} {row['status']:16} {row.get('matched_by', ''):12} {row.get('price_eur', '')}")
             time.sleep(DELAY_SECONDS)
 
     BLOCK_FILE.parent.mkdir(exist_ok=True)
     BLOCK_FILE.write_text(json.dumps(blocks, indent=2), encoding="utf-8")
-    new_file = not RAW_FILE.exists()
-    with RAW_FILE.open("a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
-        if new_file:
-            w.writeheader()
-        for row in rows:
-            row["run_time_utc"] = run_time
-            w.writerow(row)
+    for row in rows:
+        row["run_time_utc"] = run_time
+    save_rows(rows)
     ok = sum(1 for r in rows if r.get("status") == "ok")
     print(f"Saved {len(rows)} rows ({ok} with a price) to {RAW_FILE}")
 

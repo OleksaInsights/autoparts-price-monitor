@@ -16,10 +16,10 @@ from urllib.parse import urlparse
 
 import requests
 
-from common import PRODUCT_URLS_FILE, Robots, load_eans, load_shops, new_session
+from common import PRODUCT_URLS_FILE, Robots, ean_is_valid, load_products, load_shops, new_session
 
 TAVILY_URL = "https://api.tavily.com/search"
-PAUSE_SECONDS = 1.5
+PAUSE_SECONDS = 1.0
 
 # Autodoc-group product addresses: /brembo/1657592 or /1657592-brembo or /brembo-1657592.html
 AUTODOC_PATTERNS = [
@@ -28,6 +28,31 @@ AUTODOC_PATTERNS = [
     re.compile(r"^/(?P<brand>[a-z0-9-]+)-(?P<id>\d{5,})\.html$"),
 ]
 SEARCH_WORDS = ("search", "suche", "keyword", "catalogsearch", "?q=", "?search=")
+
+
+def queries_for(product):
+    """Search the EAN first; if that finds nothing, the brand + part number."""
+    q = []
+    if ean_is_valid(product["ean"]):
+        q.append(product["ean"])
+    if product["part_number"]:
+        q.append(f'{product["brand"]} {product["part_number"]}'.strip())
+    return q
+
+
+def search_first(queries, domains, key, accept):
+    """Try each query until one returns an acceptable URL."""
+    for query in queries:
+        try:
+            urls = tavily(query, domains, key)
+        except requests.RequestException as e:
+            print(f"   Tavily error for '{query}': {e}")
+            urls = []
+        time.sleep(PAUSE_SECONDS)
+        hit = next((accept(u) for u in urls if accept(u)), None)
+        if hit:
+            return hit, query
+    return None, None
 
 
 def tavily(query, domains, key):
@@ -65,7 +90,7 @@ def main():
     if not key:
         raise SystemExit("TAVILY_API_KEY is missing (add it as a GitHub secret)")
     shops = [s for s in load_shops() if s.get("mode") == "product"]
-    eans = load_eans()
+    products = load_products()
     found = load_existing()            # keep earlier finds if a search comes back empty
     session = new_session()
     robots = Robots(session)
@@ -74,44 +99,37 @@ def main():
     autodoc = [s for s in shops if s.get("group") == "autodoc"]
     others = [s for s in shops if s.get("group") != "autodoc"]
 
-    for ean in eans:
+    for product in products:
+        ean, queries = product["ean"], queries_for(product)
+        if not queries:
+            print(f"{ean}: invalid EAN and no part number - skipped")
+            continue
+
         # 1. Autodoc group: one search for all 4 shops, because they share article numbers.
         if autodoc:
-            try:
-                urls = tavily(ean, [domain_of(s) for s in autodoc], key)
-            except requests.RequestException as e:
-                print(f"{ean}: Tavily error {e}")
-                urls = []
-            hit = next((autodoc_id(u) for u in urls if autodoc_id(u)), None)
+            hit, query = search_first(queries, [domain_of(s) for s in autodoc], key, autodoc_id)
             if hit:
                 brand, article_id = hit
                 for shop in autodoc:
                     url = shop["url_template"].format(brand=brand, article_id=article_id)
                     if robots.allows(url):
                         found[(shop["name"], ean)] = {"shop": shop["name"], "ean": ean, "url": url,
-                                                      "found_via": f"tavily+template (article {article_id})",
+                                                      "found_via": f"tavily '{query}' + template (article {article_id})",
                                                       "found_date": today}
-                print(f"{ean}: Autodoc article {article_id} ({brand})")
+                print(f"{ean}: Autodoc article {article_id} ({brand}) via '{query}'")
             else:
                 print(f"{ean}: no Autodoc product page found")
-            time.sleep(PAUSE_SECONDS)
 
         # 2. Every other shop: its own search, first allowed product address wins.
         for shop in others:
-            try:
-                urls = tavily(ean, [domain_of(shop)], key)
-            except requests.RequestException as e:
-                print(f"{ean} {shop['name']}: Tavily error {e}")
-                urls = []
-            good = [u for u in urls
-                    if not any(w in u.lower() for w in SEARCH_WORDS) and robots.allows(u)]
-            if good:
-                found[(shop["name"], ean)] = {"shop": shop["name"], "ean": ean, "url": good[0],
-                                              "found_via": "tavily", "found_date": today}
-                print(f"{ean} {shop['name']}: {good[0]}")
+            ok = lambda u: u if (not any(w in u.lower() for w in SEARCH_WORDS) and robots.allows(u)) else None
+            url, query = search_first(queries, [domain_of(shop)], key, ok)
+            if url:
+                found[(shop["name"], ean)] = {"shop": shop["name"], "ean": ean, "url": url,
+                                              "found_via": f"tavily '{query}'", "found_date": today}
+                print(f"{ean} {shop['name']}: {url}")
             else:
                 print(f"{ean} {shop['name']}: nothing allowed found")
-            time.sleep(PAUSE_SECONDS)
 
     with PRODUCT_URLS_FILE.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["shop", "ean", "url", "found_via", "found_date"])

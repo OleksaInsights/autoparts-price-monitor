@@ -9,7 +9,7 @@ fully automatically, and publishes a dashboard and an Excel file for the pricing
 | Step | Script | When | What it does |
 | --- | --- | --- | --- |
 | 1. Find product pages | `src/discover.py` | Mondays 07:07 Vienna + on demand | For shops whose search page is closed to robots, asks the Tavily search API for each EAN on that shop's site and saves the product page address (`config/product_urls.csv`). The 4 Autodoc-group shops share article numbers, so one search gives all 4 addresses. |
-| 2. Collect prices | `src/collect.py` | 09:07 and 18:07 Vienna | Open shops: uses the shop's own search page. Other shops: opens the saved product page and reads the standard product data (schema.org JSON-LD: price, name, EAN). Appends to `data/raw_prices.csv`. |
+| 2. Collect prices | `src/collect.py` | 09:07 and 18:07 Vienna | Open shops: searches the EAN on the shop's own search page; if nothing is found, searches the part number and accepts only a result showing it. Prefers single pieces and stores the price per piece (a "2x" pack price is divided by 2). Other shops: opens the saved product page and reads the standard product data (schema.org JSON-LD: price, name, EAN). Appends to `data/raw_prices.csv`. |
 | 3. Report | `src/report.py` | after every collection | Builds `docs/index.html` (dashboard), `docs/price_index.png` and `output/latest_prices.xlsx`. |
 
 Responsible collection: the robot checks robots.txt before every page, waits 4 seconds
@@ -22,7 +22,7 @@ the dashboard shows these gaps.
 1. Upload all files to a GitHub repository.
 2. Settings → Actions → General → Workflow permissions → **Read and write** → Save.
 3. Create a free Tavily key at https://app.tavily.com (no credit card; 1,000 searches a month,
-   we use about 90 per week). In the repo: Settings → Secrets and variables → Actions →
+   we use at most about 180 per weekly run). In the repo: Settings → Secrets and variables → Actions →
    **New repository secret**, name `TAVILY_API_KEY`, paste the key.
 4. Actions → **Find product pages** → Run workflow (fills `config/product_urls.csv`).
 5. Actions → **Collect prices** → Run workflow (first data + dashboard).
@@ -44,7 +44,7 @@ python src/report.py
 
 ## Files
 
-- `config/eans.csv` – the 18 EANs
+- `config/eans.csv` – the 18 EANs with brand and manufacturer part number (used when a shop's EAN search finds nothing)
 - `config/shops.json` – the 11 shops: search mode with CSS selectors, or product mode
 - `config/product_urls.csv` – product page per shop and EAN (written by discover.py)
 - `data/raw_prices.csv` – every observation (status explains missing prices)
@@ -64,3 +64,5 @@ different EAN ·
 `paused_after_block` skipped for ~24 h after a block · 
 `page_gone` product page removed ·
 `http_error` / `error: …` technical problem
+
+More status values: `invalid_ean` the EAN's check digit is wrong and no part number is given, so there is nothing to search. Column `matched_by` says how a price was found (`ean`, `part_number`, `product_page`); `pack_qty` and `price_pack_eur` show the pack, `price_eur` is always per piece.

@@ -23,9 +23,31 @@ def load_shops():
     return [s for s in json.loads(SHOPS_FILE.read_text(encoding="utf-8")) if s.get("enabled", True)]
 
 
-def load_eans():
+def load_products():
+    """The products to watch: EAN plus (optional) brand and manufacturer part number."""
     with EANS_FILE.open(encoding="utf-8") as f:
-        return [r["ean"].strip() for r in csv.DictReader(f) if r["ean"].strip()]
+        return [{"ean": r["ean"].strip(),
+                 "brand": (r.get("brand") or "").strip(),
+                 "part_number": (r.get("part_number") or "").strip()}
+                for r in csv.DictReader(f) if r["ean"].strip()]
+
+
+def load_eans():
+    return [p["ean"] for p in load_products()]
+
+
+def compact(text):
+    """'116 050 0079/S' -> '1160500079s', so part numbers match however a shop writes them."""
+    return re.sub(r"[^0-9a-z]", "", str(text).lower())
+
+
+PACK_RE = re.compile(r"(?:^|\s-\s|^\S+\s+\S+\s+-\s)(\d{1,2})\s?[x×]\s+[A-Za-zÄÖÜäöü]")
+
+
+def pack_quantity(name):
+    """'MEYLE 1006100014/HD - 2x Querlenkerlager' -> 2. Anything else -> 1."""
+    m = PACK_RE.search(name or "")
+    return int(m.group(1)) if m else 1
 
 
 def new_session():
