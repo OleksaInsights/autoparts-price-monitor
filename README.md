@@ -1,0 +1,61 @@
+# Auto-parts price monitor (Austria)
+
+Business Programming, Option C – automated market price comparison.
+Collects the prices of 18 car parts (by EAN) from 11 Austrian online shops twice a day,
+fully automatically, and publishes a dashboard and an Excel file for the pricing manager.
+
+## How it works
+
+| Step | Script | When | What it does |
+| --- | --- | --- | --- |
+| 1. Find product pages | `src/discover.py` | Mondays 07:07 Vienna + on demand | For shops whose search page is closed to robots, asks the Tavily search API for each EAN on that shop's site and saves the product page address (`config/product_urls.csv`). The 4 Autodoc-group shops share article numbers, so one search gives all 4 addresses. |
+| 2. Collect prices | `src/collect.py` | 09:07 and 18:07 Vienna | Open shops: uses the shop's own search page. Other shops: opens the saved product page and reads the standard product data (schema.org JSON-LD: price, name, EAN). Appends to `data/raw_prices.csv`. |
+| 3. Report | `src/report.py` | after every collection | Builds `docs/index.html` (dashboard), `docs/price_index.png` and `output/latest_prices.xlsx`. |
+
+Responsible collection: the robot checks robots.txt before every page, waits 4 seconds
+between visits, names itself honestly, collects no personal data, and never works around a
+block. A shop that answers 401/403/429/503 is paused for ~24 hours and then retried;
+the dashboard shows these gaps.
+
+## Setup (once, about 20 minutes)
+
+1. Upload all files to a GitHub repository.
+2. Settings → Actions → General → Workflow permissions → **Read and write** → Save.
+3. Create a free Tavily key at https://app.tavily.com (no credit card; 1,000 searches a month,
+   we use about 90 per week). In the repo: Settings → Secrets and variables → Actions →
+   **New repository secret**, name `TAVILY_API_KEY`, paste the key.
+4. Actions → **Find product pages** → Run workflow (fills `config/product_urls.csv`).
+5. Actions → **Collect prices** → Run workflow (first data + dashboard).
+6. Settings → Pages → Deploy from a branch → `main` / `docs` → Save. The dashboard appears at
+   `https://<username>.github.io/<repo>/`. (Pages from a private repo needs GitHub Pro,
+   free with the GitHub Student Developer Pack; otherwise make the repo public.)
+
+From then on everything runs by itself.
+
+## Run on your own computer
+
+```
+pip install -r requirements.txt
+set TAVILY_API_KEY=your-key        (Mac/Linux: export TAVILY_API_KEY=your-key)
+python src/discover.py
+python src/collect.py
+python src/report.py
+```
+
+## Files
+
+- `config/eans.csv` – the 18 EANs
+- `config/shops.json` – the 11 shops: search mode with CSS selectors, or product mode
+- `config/product_urls.csv` – product page per shop and EAN (written by discover.py)
+- `data/raw_prices.csv` – every observation (status explains missing prices)
+- `data/blocked_until.json` – shops paused after a block
+- `docs/` – the dashboard (GitHub Pages)
+- `output/latest_prices.xlsx` – Excel for the manager
+
+## Status values in raw_prices.csv
+
+`ok` price found · `not_found` page opened but no price · `wrong_product` the page shows a
+different EAN · `no_product_page` no product page known for this shop/EAN ·
+`robots_disallowed` page closed to robots · `blocked` shop refused the robot ·
+`paused_after_block` skipped for ~24 h after a block · `page_gone` product page removed ·
+`http_error` / `error: …` technical problem

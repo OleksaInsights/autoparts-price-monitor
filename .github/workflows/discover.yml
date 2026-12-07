@@ -1,0 +1,35 @@
+name: Find product pages
+
+on:
+  schedule:
+    - cron: "7 6 * * 1"      # every Monday 06:07 UTC = 07:07 Vienna, before the morning run
+  workflow_dispatch:          # run once by hand right after setup
+
+permissions:
+  contents: write
+
+concurrency: repo-write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install libraries
+        run: pip install -r requirements.txt
+      - name: Find product pages
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: python src/discover.py
+      - name: Save the list to the repo
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add config/product_urls.csv
+          git commit -m "Product pages $(date -u +'%Y-%m-%d')" || echo "No changes"
+          git pull --rebase
+          git push
