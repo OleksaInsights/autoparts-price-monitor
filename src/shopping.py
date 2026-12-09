@@ -1,4 +1,4 @@
-"""Layer 2: prices from Google Shopping (via the SerpApi data service), once a day.
+"""Layer 2: prices from Google Shopping (via the Serper.dev data service), twice a day.
 
 Why: several shops refuse our robot (403 / bot check). Most shops send their prices to
 Google Shopping themselves. A data service returns, for one EAN, the offers Google shows
@@ -8,9 +8,9 @@ teacher as an alternative data source.
 Writes
   data/google_shopping.csv  every offer Google shows (all sellers, for cross-checks)
   data/raw_prices.csv       one row per (our shop, EAN) for shops we cannot read directly
-  data/serpapi_usage.json   searches used per month (stays inside the free plan)
+  data/serper_usage.json    searches used in total (Serper's 2,500 free queries are one-off)
 
-Run:  SERPAPI_KEY=... python src/shopping.py
+Run:  SERPER_API_KEY=... python src/shopping.py
 """
 import csv
 import json
@@ -23,10 +23,10 @@ import requests
 
 from common import RAW_FILE, ROOT, compact, ean_is_valid, load_products, load_shops, parse_price
 
-SERPAPI_URL = "https://serpapi.com/search.json"
+SERPER_URL = "https://google.serper.dev/shopping"
 OFFERS_FILE = ROOT / "data" / "google_shopping.csv"
-USAGE_FILE = ROOT / "data" / "serpapi_usage.json"
-MONTHLY_LIMIT = 240          # free plan has 250; keep a small reserve for tests
+USAGE_FILE = ROOT / "data" / "serper_usage.json"
+TOTAL_LIMIT = 2400           # 2,500 free queries in total; keep a reserve for tests
 PAUSE_SECONDS = 2
 
 # How Google names our competitors -> our shop name. Matched on the seller name, lower case.
@@ -56,30 +56,25 @@ def our_shop(seller):
 
 
 def load_usage():
-    month = datetime.now(timezone.utc).strftime("%Y-%m")
-    data = json.loads(USAGE_FILE.read_text(encoding="utf-8")) if USAGE_FILE.exists() else {}
-    return data, month
+    return json.loads(USAGE_FILE.read_text(encoding="utf-8")) if USAGE_FILE.exists() else {"total": 0}
 
 
 def google_shopping(query, key):
-    r = requests.get(SERPAPI_URL, timeout=60, params={
-        "engine": "google_shopping", "q": query, "gl": "at", "hl": "de",
-        "google_domain": "google.at", "location": "Austria", "api_key": key})
+    """Google Shopping results for Austria (German), via Serper.dev."""
+    r = requests.post(SERPER_URL, timeout=60, headers={"X-API-KEY": key},
+                      json={"q": query, "gl": "at", "hl": "de"})
     r.raise_for_status()
-    js = r.json()
-    if js.get("error") and "hasn't returned any results" not in js["error"]:
-        raise RuntimeError(js["error"])
-    return js.get("shopping_results", []) + js.get("inline_shopping_results", [])
+    return r.json().get("shopping", [])
 
 
 def main():
-    key = os.environ.get("SERPAPI_KEY")
+    key = os.environ.get("SERPER_API_KEY")
     if not key:
-        raise SystemExit("SERPAPI_KEY is missing (add it as a GitHub secret)")
-    usage, month = load_usage()
+        raise SystemExit("SERPER_API_KEY is missing (add it as a GitHub secret)")
+    usage = load_usage()
     products = [p for p in load_products() if ean_is_valid(p["ean"]) or p["part_number"]]
-    if usage.get(month, 0) + len(products) > MONTHLY_LIMIT:
-        print(f"Monthly budget reached ({usage.get(month, 0)} of {MONTHLY_LIMIT}) - no searches today")
+    if usage["total"] + len(products) > TOTAL_LIMIT:
+        print(f"Free queries used up ({usage['total']} of {TOTAL_LIMIT}) - no searches")
         return
 
     # Only shops we cannot read directly get their Google price into raw_prices.csv.
@@ -93,18 +88,16 @@ def main():
         query = f'{p["brand"]} {p["part_number"]}'.strip() if p["part_number"] else p["ean"]
         try:
             results = google_shopping(query, key)
-        except (requests.RequestException, RuntimeError) as e:
-            print(f"{p['ean']}: SerpApi error {e}")
+        except requests.RequestException as e:
+            print(f"{p['ean']}: Serper error {e}")
             results = []
-        usage[month] = usage.get(month, 0) + 1
+        usage["total"] += 1
         pn = compact(p["part_number"])
         best = {}                                   # cheapest matching offer per our shop
         for res in results:
             seller = res.get("source") or res.get("seller") or ""
             title = res.get("title", "")
-            price = res.get("extracted_price")
-            if price is None:
-                price = parse_price(res.get("price"))
+            price = parse_price(res.get("price"))
             brand_ok = compact(p["brand"])[:4] in compact(title) if p["brand"] else False
             if pn and pn in compact(title):
                 matches = "yes"                     # title shows our part number
@@ -147,7 +140,7 @@ def main():
         from collect import save_rows                # same file format as the robot
         save_rows(rows)
     print(f"Saved {len(offers)} offers; {len(rows)} prices for shops we cannot read directly. "
-          f"SerpApi searches this month: {usage[month]}")
+          f"Serper queries used so far: {usage['total']} of {TOTAL_LIMIT}")
 
 
 if __name__ == "__main__":

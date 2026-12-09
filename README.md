@@ -10,7 +10,7 @@ fully automatically, and publishes a dashboard and an Excel file for the pricing
 | --- | --- | --- | --- |
 | 1. Find product pages | `src/discover.py` | Mondays 07:07 Vienna + on demand | For shops whose search page is closed to robots, asks the Tavily search API for each EAN on that shop's site and saves the product page address (`config/product_urls.csv`). The 4 Autodoc-group shops share article numbers, so one search gives all 4 addresses. |
 | 2. Collect prices | `src/collect.py` | 09:07 and 18:07 Vienna | Open shops: searches the EAN on the shop's own search page; if nothing is found, searches the part number and accepts only a result showing it. Prefers single pieces and stores the price per piece (a "2x" pack price is divided by 2). Other shops: opens the saved product page and reads the standard product data (schema.org JSON-LD: price, name, EAN). Appends to `data/raw_prices.csv`. |
-| 2b. Google Shopping | `src/shopping.py` | daily 09:37 Vienna | For shops that refuse robots: asks the SerpApi data service for the Google Shopping offers of each EAN (shop, price, link). Keeps only offers whose title shows the part number. All offers are saved in `data/google_shopping.csv`; prices for our blocked competitors go into `data/raw_prices.csv` with mode `google_shopping`. Stays within the free plan (240 searches a month). Approved by the teacher as an alternative source. |
+| 2b. Google Shopping | `src/shopping.py` | 09:37 and 18:37 Vienna | For shops that refuse robots: asks the Serper.dev data service for the Google Shopping offers of each EAN (shop, price, link). Keeps only offers whose title shows the part number. All offers are saved in `data/google_shopping.csv`; prices for our blocked competitors go into `data/raw_prices.csv` with mode `google_shopping`. Stops at 2,400 of Serper's 2,500 free queries (17 per run, about 70 days twice a day). Approved by the teacher as an alternative source. |
 | 3. Report | `src/report.py` | after every collection | Builds `docs/index.html` (dashboard), `docs/price_index.png` and `output/latest_prices.xlsx`. |
 
 Responsible collection: the robot checks robots.txt before every page, waits 4 seconds
@@ -27,7 +27,7 @@ the dashboard shows these gaps.
    **New repository secret**, name `TAVILY_API_KEY`, paste the key.
 4. Actions → **Find product pages** → Run workflow (fills `config/product_urls.csv`).
 5. Actions → **Collect prices** → Run workflow (first data + dashboard).
-6. Create a free SerpApi account at https://serpapi.com (250 searches a month) and add its key as the repository secret `SERPAPI_KEY`. Then Actions → **Google Shopping prices** → Run workflow.
+6. Create a free Serper account at https://serper.dev (2,500 free queries, no card) and add its key as the repository secret `SERPER_API_KEY`. Then Actions → **Google Shopping prices** → Run workflow.
 7. Settings → Pages → Deploy from a branch → `main` / `docs` → Save. The dashboard appears at
    `https://<username>.github.io/<repo>/`. (Pages from a private repo needs GitHub Pro,
    free with the GitHub Student Developer Pack; otherwise make the repo public.)
