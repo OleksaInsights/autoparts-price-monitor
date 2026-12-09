@@ -88,7 +88,9 @@ def main():
     offers, rows = [], []
 
     for p in products:
-        query = p["ean"] if ean_is_valid(p["ean"]) else f'{p["brand"]} {p["part_number"]}'
+        # Tested 9 Dec in Google Shopping Austria: brand + part number finds far more shops
+        # than the EAN (Gates KP25649XS-1: 1 seller by EAN, 9 by part number).
+        query = f'{p["brand"]} {p["part_number"]}'.strip() if p["part_number"] else p["ean"]
         try:
             results = google_shopping(query, key)
         except (requests.RequestException, RuntimeError) as e:
