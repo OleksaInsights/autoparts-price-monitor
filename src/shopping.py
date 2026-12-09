@@ -87,7 +87,8 @@ def main():
     # Only shops we cannot read directly get their Google price into raw_prices.csv.
     direct = {s["name"] for s in load_shops() if s.get("mode") == "search"}
     # Read from their own product pages by the browser task (more accurate than Google):
-    direct |= {"auto-doc.at", "pkwteile.at", "teile-direkt.at", "autoersatzteile24.at", "kfzteile24.at"}
+    direct |= {"auto-doc.at", "pkwteile.at", "teile-direkt.at", "autoersatzteile24.at", "kfzteile24.at",
+               "motointegrator.at"}
     run_time = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     offers, rows = [], []
 
