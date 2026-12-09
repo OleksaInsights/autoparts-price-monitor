@@ -15,6 +15,7 @@ Run:  SERPAPI_KEY=... python src/shopping.py
 import csv
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 
@@ -105,7 +106,15 @@ def main():
             price = res.get("extracted_price")
             if price is None:
                 price = parse_price(res.get("price"))
-            matches = "yes" if (pn and pn in compact(title)) else ("unknown" if not pn else "no")
+            brand_ok = compact(p["brand"])[:4] in compact(title) if p["brand"] else False
+            if pn and pn in compact(title):
+                matches = "yes"                     # title shows our part number
+            elif brand_ok and not re.search(r"\d{3,}", title):
+                # Autodoc-style titles name the brand and the cars, but no part number.
+                # Any other 3+ digit number (e.g. 09.D570.11, HU 7008) = a different part.
+                matches = "brand_only"
+            else:
+                matches = "no"
             shop = our_shop(seller)
             offers.append({"run_time_utc": run_time, "ean": p["ean"], "query": query, "seller": seller,
                            "our_shop": shop, "title": title, "price_text": res.get("price", ""),
@@ -113,9 +122,13 @@ def main():
                            "delivery": res.get("delivery", ""),
                            "link": res.get("product_link") or res.get("link", "")})
             if shop and shop not in direct and price is not None and matches != "no":
-                if shop not in best or price < best[shop]["price_eur"]:
+                status = "ok" if matches == "yes" else "ok_unverified"
+                # a verified offer always beats an unverified one; then the cheaper one wins
+                rank = (status != "ok", price)
+                if shop not in best or rank < best[shop]["_rank"]:
                     best[shop] = {"run_time_utc": run_time, "shop": shop, "mode": "google_shopping",
-                                  "ean": p["ean"], "status": "ok", "matched_by": "google_shopping",
+                                  "ean": p["ean"], "status": status, "matched_by": "google_shopping",
+                                  "_rank": rank,
                                   "product_name": title, "price_text": res.get("price", ""),
                                   "pack_qty": 1, "price_pack_eur": price, "price_eur": price,
                                   "delivery_text": res.get("delivery", ""),
