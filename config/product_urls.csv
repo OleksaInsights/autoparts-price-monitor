@@ -1,72 +1,52 @@
 shop,ean,url,found_via,found_date
-auto-doc.at,3165143614037,https://www.auto-doc.at/bosch/1194314,tavily '3165143614037' + template (article 1194314),2026-12-08
-auto-doc.at,4011558026776,https://www.auto-doc.at/mann-filter/7280390,tavily 'MANN-FILTER CUK 26 009' + template (article 7280390),2026-12-08
-auto-doc.at,4011558044138,https://www.auto-doc.at/mann-filter/7624418,tavily '4011558044138' + template (article 7624418),2026-12-08
-auto-doc.at,4011558298500,https://www.auto-doc.at/mann-filter/963119,tavily '4011558298500' + template (article 963119),2026-12-08
-auto-doc.at,4040074091012,https://www.auto-doc.at/lemforder/15485049,tavily '4040074091012' + template (article 15485049),2026-12-08
-auto-doc.at,4040074147313,https://www.auto-doc.at/lemforder/20472728,tavily '4040074147313' + template (article 20472728),2026-12-08
-auto-doc.at,4040074231302,https://www.auto-doc.at/meyle/8877898,tavily 'MEYLE 116 060 0063/HD' + template (article 8877898),2026-12-08
-auto-doc.at,4047025144681,https://www.auto-doc.at/bosch/7282764,tavily '4047025144681' + template (article 7282764),2026-12-08
-auto-doc.at,4100420037078,https://www.auto-doc.at/lukoil-lubricants/13650936,tavily '4100420037078' + template (article 13650936),2026-12-08
-auto-doc.at,4100420037092,https://www.auto-doc.at/liqui-moly/2451908,tavily '4100420037092' + template (article 2451908),2026-12-08
-auto-doc.at,4100420207815,https://www.auto-doc.at/champion-lubricants/12872538,tavily '4100420207815' + template (article 12872538),2026-12-08
-auto-doc.at,5400608697513,https://www.auto-doc.at/gates/25371042,tavily '5400608697513' + template (article 25371042),2026-12-08
-auto-doc.at,5414465463372,https://www.auto-doc.at/gates/7898698,tavily 'GATES KP25649XS-1' + template (article 7898698),2026-12-08
-auto-doc.at,7316577429971,https://www.auto-doc.at/ina/13864814,tavily '7316577429971' + template (article 13864814),2026-12-08
-auto-doc.at,8020584018286,https://www.auto-doc.at/brembo/1657592,tavily '8020584018286' + template (article 1657592),2026-12-08
-auto-doc.at,8020584024287,https://www.auto-doc.at/brembo/7005461,tavily 'BREMBO 09.9145.11' + template (article 7005461),2026-12-08
-auto-doc.at,8020584031483,https://www.auto-doc.at/brembo/7278947,tavily '8020584031483' + template (article 7278947),2026-12-08
-autoersatzteile24.at,3165143614037,https://www.autoersatzteile24.at/1194314-bosch,tavily '3165143614037' + template (article 1194314),2026-12-08
-autoersatzteile24.at,4011558026776,https://www.autoersatzteile24.at/7280390-mann-filter,tavily 'MANN-FILTER CUK 26 009' + template (article 7280390),2026-12-08
-autoersatzteile24.at,4011558044138,https://www.autoersatzteile24.at/7624418-mann-filter,tavily '4011558044138' + template (article 7624418),2026-12-08
-autoersatzteile24.at,4011558298500,https://www.autoersatzteile24.at/963119-mann-filter,tavily '4011558298500' + template (article 963119),2026-12-08
-autoersatzteile24.at,4040074091012,https://www.autoersatzteile24.at/15485049-lemforder,tavily '4040074091012' + template (article 15485049),2026-12-08
-autoersatzteile24.at,4040074147313,https://www.autoersatzteile24.at/20472728-lemforder,tavily '4040074147313' + template (article 20472728),2026-12-08
-autoersatzteile24.at,4040074231302,https://www.autoersatzteile24.at/8877898-meyle,tavily 'MEYLE 116 060 0063/HD' + template (article 8877898),2026-12-08
-autoersatzteile24.at,4047025144681,https://www.autoersatzteile24.at/7282764-bosch,tavily '4047025144681' + template (article 7282764),2026-12-08
-autoersatzteile24.at,4100420037078,https://www.autoersatzteile24.at/13650936-lukoil-lubricants,tavily '4100420037078' + template (article 13650936),2026-12-08
-autoersatzteile24.at,4100420037092,https://www.autoersatzteile24.at/2451908-liqui-moly,tavily '4100420037092' + template (article 2451908),2026-12-08
-autoersatzteile24.at,4100420207815,https://www.autoersatzteile24.at/12872538-champion-lubricants,tavily '4100420207815' + template (article 12872538),2026-12-08
-autoersatzteile24.at,5400608697513,https://www.autoersatzteile24.at/25371042-gates,tavily '5400608697513' + template (article 25371042),2026-12-08
-autoersatzteile24.at,5414465463372,https://www.autoersatzteile24.at/7898698-gates,tavily 'GATES KP25649XS-1' + template (article 7898698),2026-12-08
-autoersatzteile24.at,7316577429971,https://www.autoersatzteile24.at/13864814-ina,tavily '7316577429971' + template (article 13864814),2026-12-08
-autoersatzteile24.at,8020584018286,https://www.autoersatzteile24.at/1657592-brembo,tavily '8020584018286' + template (article 1657592),2026-12-08
-autoersatzteile24.at,8020584024287,https://www.autoersatzteile24.at/7005461-brembo,tavily 'BREMBO 09.9145.11' + template (article 7005461),2026-12-08
-autoersatzteile24.at,8020584031483,https://www.autoersatzteile24.at/7278947-brembo,tavily '8020584031483' + template (article 7278947),2026-12-08
+auto-doc.at,3165143614037,https://www.auto-doc.at/bosch/1194314,tavily '3165143614037' + template (article 1194314); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,4011558026776,https://www.auto-doc.at/mann-filter/7280390,tavily 'MANN-FILTER CUK 26 009' + template (article 7280390); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,4011558044138,https://www.auto-doc.at/mann-filter/7624418,tavily '4011558044138' + template (article 7624418); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,4011558298500,https://www.auto-doc.at/mann-filter/963119,tavily '4011558298500' + template (article 963119); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,4040074231302,https://www.auto-doc.at/meyle/8877898,tavily 'MEYLE 116 060 0063/HD' + template (article 8877898); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,4047025144681,https://www.auto-doc.at/bosch/7282764,tavily '4047025144681' + template (article 7282764); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,4100420037092,https://www.auto-doc.at/liqui-moly/2451908,tavily '4100420037092' + template (article 2451908); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,5400608697513,https://www.auto-doc.at/gates/25371042,tavily '5400608697513' + template (article 25371042); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,5414465463372,https://www.auto-doc.at/gates/7898698,tavily 'GATES KP25649XS-1' + template (article 7898698); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,8020584018286,https://www.auto-doc.at/brembo/1657592,tavily '8020584018286' + template (article 1657592); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,8020584024287,https://www.auto-doc.at/brembo/7005461,tavily 'BREMBO 09.9145.11' + template (article 7005461); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+auto-doc.at,8020584031483,https://www.auto-doc.at/brembo/7278947,tavily '8020584031483' + template (article 7278947); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,3165143614037,https://www.autoersatzteile24.at/1194314-bosch,tavily '3165143614037' + template (article 1194314); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,4011558026776,https://www.autoersatzteile24.at/7280390-mann-filter,tavily 'MANN-FILTER CUK 26 009' + template (article 7280390); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,4011558044138,https://www.autoersatzteile24.at/7624418-mann-filter,tavily '4011558044138' + template (article 7624418); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,4011558298500,https://www.autoersatzteile24.at/963119-mann-filter,tavily '4011558298500' + template (article 963119); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,4040074231302,https://www.autoersatzteile24.at/8877898-meyle,tavily 'MEYLE 116 060 0063/HD' + template (article 8877898); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,4047025144681,https://www.autoersatzteile24.at/7282764-bosch,tavily '4047025144681' + template (article 7282764); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,4100420037092,https://www.autoersatzteile24.at/2451908-liqui-moly,tavily '4100420037092' + template (article 2451908); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,5400608697513,https://www.autoersatzteile24.at/25371042-gates,tavily '5400608697513' + template (article 25371042); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,5414465463372,https://www.autoersatzteile24.at/7898698-gates,tavily 'GATES KP25649XS-1' + template (article 7898698); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,8020584018286,https://www.autoersatzteile24.at/1657592-brembo,tavily '8020584018286' + template (article 1657592); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,8020584024287,https://www.autoersatzteile24.at/7005461-brembo,tavily 'BREMBO 09.9145.11' + template (article 7005461); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+autoersatzteile24.at,8020584031483,https://www.autoersatzteile24.at/7278947-brembo,tavily '8020584031483' + template (article 7278947); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
 motointegrator.at,4011558044138,https://www.motointegrator.at/artikel/1086701-oelfilter-mann-filter-hu-7020-z,tavily 'MANN-FILTER HU 7020 z',2026-12-08
 motointegrator.at,4040074147313,https://www.motointegrator.at/artikel/1659709-querlenker-radaufhaengung-meyle-116-050-0079s-hinterachselinksrechtshinten,tavily 'MEYLE 116 050 0079/S',2026-12-08
 motointegrator.at,4040074231302,https://m.motointegrator.at/artikel/1340364-stangestrebe-stabilisator-meyle-116-060-0063hd,tavily 'MEYLE 116 060 0063/HD',2026-12-08
-pkwteile.at,3165143614037,https://www.pkwteile.at/bosch/1194314,tavily '3165143614037' + template (article 1194314),2026-12-08
-pkwteile.at,4011558026776,https://www.pkwteile.at/mann-filter/7280390,tavily 'MANN-FILTER CUK 26 009' + template (article 7280390),2026-12-08
-pkwteile.at,4011558044138,https://www.pkwteile.at/mann-filter/7624418,tavily '4011558044138' + template (article 7624418),2026-12-08
-pkwteile.at,4011558298500,https://www.pkwteile.at/mann-filter/963119,tavily '4011558298500' + template (article 963119),2026-12-08
-pkwteile.at,4040074091012,https://www.pkwteile.at/lemforder/15485049,tavily '4040074091012' + template (article 15485049),2026-12-08
-pkwteile.at,4040074147313,https://www.pkwteile.at/lemforder/20472728,tavily '4040074147313' + template (article 20472728),2026-12-08
-pkwteile.at,4040074231302,https://www.pkwteile.at/meyle/8877898,tavily 'MEYLE 116 060 0063/HD' + template (article 8877898),2026-12-08
-pkwteile.at,4047025144681,https://www.pkwteile.at/bosch/7282764,tavily '4047025144681' + template (article 7282764),2026-12-08
-pkwteile.at,4100420037078,https://www.pkwteile.at/lukoil-lubricants/13650936,tavily '4100420037078' + template (article 13650936),2026-12-08
-pkwteile.at,4100420037092,https://www.pkwteile.at/liqui-moly/2451908,tavily '4100420037092' + template (article 2451908),2026-12-08
-pkwteile.at,4100420207815,https://www.pkwteile.at/champion-lubricants/12872538,tavily '4100420207815' + template (article 12872538),2026-12-08
-pkwteile.at,5400608697513,https://www.pkwteile.at/gates/25371042,tavily '5400608697513' + template (article 25371042),2026-12-08
-pkwteile.at,5414465463372,https://www.pkwteile.at/gates/7898698,tavily 'GATES KP25649XS-1' + template (article 7898698),2026-12-08
-pkwteile.at,7316577429971,https://www.pkwteile.at/ina/13864814,tavily '7316577429971' + template (article 13864814),2026-12-08
-pkwteile.at,8020584018286,https://www.pkwteile.at/brembo/1657592,tavily '8020584018286' + template (article 1657592),2026-12-08
-pkwteile.at,8020584024287,https://www.pkwteile.at/brembo/7005461,tavily 'BREMBO 09.9145.11' + template (article 7005461),2026-12-08
-pkwteile.at,8020584031483,https://www.pkwteile.at/brembo/7278947,tavily '8020584031483' + template (article 7278947),2026-12-08
-teile-direkt.at,3165143614037,https://www.teile-direkt.at/1194314-bosch,tavily '3165143614037' + template (article 1194314),2026-12-08
-teile-direkt.at,4011558026776,https://www.teile-direkt.at/7280390-mann-filter,tavily 'MANN-FILTER CUK 26 009' + template (article 7280390),2026-12-08
-teile-direkt.at,4011558044138,https://www.teile-direkt.at/7624418-mann-filter,tavily '4011558044138' + template (article 7624418),2026-12-08
-teile-direkt.at,4011558298500,https://www.teile-direkt.at/963119-mann-filter,tavily '4011558298500' + template (article 963119),2026-12-08
-teile-direkt.at,4040074091012,https://www.teile-direkt.at/15485049-lemforder,tavily '4040074091012' + template (article 15485049),2026-12-08
-teile-direkt.at,4040074147313,https://www.teile-direkt.at/20472728-lemforder,tavily '4040074147313' + template (article 20472728),2026-12-08
-teile-direkt.at,4040074231302,https://www.teile-direkt.at/8877898-meyle,tavily 'MEYLE 116 060 0063/HD' + template (article 8877898),2026-12-08
-teile-direkt.at,4047025144681,https://www.teile-direkt.at/7282764-bosch,tavily '4047025144681' + template (article 7282764),2026-12-08
-teile-direkt.at,4100420037078,https://www.teile-direkt.at/13650936-lukoil-lubricants,tavily '4100420037078' + template (article 13650936),2026-12-08
-teile-direkt.at,4100420037092,https://www.teile-direkt.at/2451908-liqui-moly,tavily '4100420037092' + template (article 2451908),2026-12-08
-teile-direkt.at,4100420207815,https://www.teile-direkt.at/12872538-champion-lubricants,tavily '4100420207815' + template (article 12872538),2026-12-08
-teile-direkt.at,5400608697513,https://www.teile-direkt.at/25371042-gates,tavily '5400608697513' + template (article 25371042),2026-12-08
-teile-direkt.at,5414465463372,https://www.teile-direkt.at/7898698-gates,tavily 'GATES KP25649XS-1' + template (article 7898698),2026-12-08
-teile-direkt.at,7316577429971,https://www.teile-direkt.at/13864814-ina,tavily '7316577429971' + template (article 13864814),2026-12-08
-teile-direkt.at,8020584018286,https://www.teile-direkt.at/1657592-brembo,tavily '8020584018286' + template (article 1657592),2026-12-08
-teile-direkt.at,8020584024287,https://www.teile-direkt.at/7005461-brembo,tavily 'BREMBO 09.9145.11' + template (article 7005461),2026-12-08
-teile-direkt.at,8020584031483,https://www.teile-direkt.at/7278947-brembo,tavily '8020584031483' + template (article 7278947),2026-12-08
+pkwteile.at,3165143614037,https://www.pkwteile.at/bosch/1194314,tavily '3165143614037' + template (article 1194314); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,4011558026776,https://www.pkwteile.at/mann-filter/7280390,tavily 'MANN-FILTER CUK 26 009' + template (article 7280390); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,4011558044138,https://www.pkwteile.at/mann-filter/7624418,tavily '4011558044138' + template (article 7624418); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,4011558298500,https://www.pkwteile.at/mann-filter/963119,tavily '4011558298500' + template (article 963119); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,4040074231302,https://www.pkwteile.at/meyle/8877898,tavily 'MEYLE 116 060 0063/HD' + template (article 8877898); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,4047025144681,https://www.pkwteile.at/bosch/7282764,tavily '4047025144681' + template (article 7282764); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,4100420037092,https://www.pkwteile.at/liqui-moly/2451908,tavily '4100420037092' + template (article 2451908); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,5400608697513,https://www.pkwteile.at/gates/25371042,tavily '5400608697513' + template (article 25371042); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,5414465463372,https://www.pkwteile.at/gates/7898698,tavily 'GATES KP25649XS-1' + template (article 7898698); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,8020584018286,https://www.pkwteile.at/brembo/1657592,tavily '8020584018286' + template (article 1657592); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,8020584024287,https://www.pkwteile.at/brembo/7005461,tavily 'BREMBO 09.9145.11' + template (article 7005461); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+pkwteile.at,8020584031483,https://www.pkwteile.at/brembo/7278947,tavily '8020584031483' + template (article 7278947); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,3165143614037,https://www.teile-direkt.at/1194314-bosch,tavily '3165143614037' + template (article 1194314); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,4011558026776,https://www.teile-direkt.at/7280390-mann-filter,tavily 'MANN-FILTER CUK 26 009' + template (article 7280390); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,4011558044138,https://www.teile-direkt.at/7624418-mann-filter,tavily '4011558044138' + template (article 7624418); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,4011558298500,https://www.teile-direkt.at/963119-mann-filter,tavily '4011558298500' + template (article 963119); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,4040074231302,https://www.teile-direkt.at/8877898-meyle,tavily 'MEYLE 116 060 0063/HD' + template (article 8877898); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,4047025144681,https://www.teile-direkt.at/7282764-bosch,tavily '4047025144681' + template (article 7282764); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,4100420037092,https://www.teile-direkt.at/2451908-liqui-moly,tavily '4100420037092' + template (article 2451908); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,5400608697513,https://www.teile-direkt.at/25371042-gates,tavily '5400608697513' + template (article 25371042); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,5414465463372,https://www.teile-direkt.at/7898698-gates,tavily 'GATES KP25649XS-1' + template (article 7898698); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,8020584018286,https://www.teile-direkt.at/1657592-brembo,tavily '8020584018286' + template (article 1657592); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,8020584024287,https://www.teile-direkt.at/7005461-brembo,tavily 'BREMBO 09.9145.11' + template (article 7005461); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
+teile-direkt.at,8020584031483,https://www.teile-direkt.at/7278947-brembo,tavily '8020584031483' + template (article 7278947); EAN checked on autoersatzteile24 page 9 Dec,2026-12-08
