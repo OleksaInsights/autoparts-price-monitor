@@ -171,7 +171,9 @@ def main():
                     return None
                 if u not in checks:
                     checks[u] = verify(session, u, product)
-                return u if checks[u] else None
+                # Outside the Autodoc group nothing re-checks the page later, so only
+                # verified addresses count (9 Dec: unverified ones were category pages).
+                return u if (checks[u] or "").startswith("verified") else None
 
             url, query = search_first(queries, [domain_of(shop)], key, ok)
             if url:

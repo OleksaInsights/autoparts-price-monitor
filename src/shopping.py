@@ -42,6 +42,10 @@ SELLER_NAMES = {
     "atp-autoteile.at": ["atp-autoteile", "atp autoteile"],
     "autoteile-direkt.at": ["autoteile-direkt", "autoteile direkt"],
     "autoteile-store.at": ["autoteile-store", "autoteile store"],
+    # market reference sellers (not in the Top-10 list, added 9 Dec on request)
+    "W+S Autoteile": ["w+s autoteile"],
+    "daparto.at": ["daparto"],
+    "amazon.de": ["amazon"],
 }
 OFFER_COLUMNS = ["run_time_utc", "ean", "query", "seller", "our_shop", "title", "price_text",
                  "price_eur", "matches_part_number", "delivery", "link"]
@@ -49,8 +53,8 @@ OFFER_COLUMNS = ["run_time_utc", "ean", "query", "seller", "our_shop", "title", 
 
 def our_shop(seller):
     s = (seller or "").lower()
-    if s.startswith("ebay") or "amazon" in s:
-        return ""          # marketplace stores are not the shop's own price
+    if s.startswith("ebay"):
+        return ""          # eBay stores are not the shop's own price
     # check longer names first, so "autoteile-direkt" is not mistaken for "teile-direkt"
     for shop, names in sorted(SELLER_NAMES.items(), key=lambda kv: -max(len(n) for n in kv[1])):
         if any(n in s for n in names):
@@ -82,6 +86,8 @@ def main():
 
     # Only shops we cannot read directly get their Google price into raw_prices.csv.
     direct = {s["name"] for s in load_shops() if s.get("mode") == "search"}
+    # Read from their own product pages by the browser task (more accurate than Google):
+    direct |= {"auto-doc.at", "pkwteile.at", "teile-direkt.at", "autoersatzteile24.at"}
     run_time = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     offers, rows = [], []
 

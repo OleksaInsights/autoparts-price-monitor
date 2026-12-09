@@ -1003,3 +1003,48 @@ run_time_utc,shop,mode,ean,status,matched_by,http_status,product_name,price_text
 2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,5414465463372,ok,product_page,200,Wasserpumpe + Zahnriemensatz GATES KP25649XS-1,148.99,1,148.99,148.99,InStock,yes,https://www.autoersatzteile24.at/7898698-gates
 2026-12-09T10:01:07Z,motointegrator.at,google_shopping,8020584024287,ok,google_shopping,,Bremsscheibe BREMBO 09.9145.11,"€ 34,70",1,34.7,34.7,,,"https://www.google.com/search?ibp=oshop&q=BREMBO+09.9145.11&prds=localAnnotatedOfferId:1,catalogid:8812778330620272987,gpcid:2650813626766004736,pvo:2,pvt:hg&gl=at&udm=28&pvorigin=2"
 2026-12-09T10:01:07Z,motointegrator.at,google_shopping,5400608697513,ok,google_shopping,,GATES Wasserpumpe + Zahnriemensatz KP55678XS-1 AUDI,"€ 174,65",1,174.65,174.65,,,"https://www.google.com/search?ibp=oshop&q=GATES+KP55678XS-1&prds=localAnnotatedOfferId:1,catalogid:13772658700967011076,gpcid:418988207809227381,pvo:2,pvt:hg&gl=at&udm=28&pvorigin=2"
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,8020584018286,ok,product_page,200,BREMBO Prime 09.9772.11 Bremsscheibe,52.24,1,52.24,52.24,,yes,https://www.teile-direkt.at/1657592-brembo
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,8020584024287,ok,product_page,200,BREMBO Prime 09.9145.11 Bremsscheibe,43.24,1,43.24,43.24,,yes,https://www.teile-direkt.at/7005461-brembo
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,8020584031483,ok,product_page,200,BREMBO Prime 08.B413.11 Bremsscheibe,33.24,1,33.24,33.24,,yes,https://www.teile-direkt.at/7278947-brembo
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,3165143614037,ok,product_page,200,BOSCH Aerotwin Retro 3 397 118 911 Wischblatt,24.96,1,24.96,24.96,,yes,https://www.teile-direkt.at/1194314-bosch
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4047025144681,ok,product_page,200,BOSCH Aerotwin 3 397 007 863 Wischblatt,22.24,1,22.24,22.24,,yes,https://www.teile-direkt.at/7282764-bosch
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4011558026776,ok,product_page,200,MANN-FILTER CUK 26 009 Innenraumfilter,15.72,1,15.72,15.72,,yes,https://www.teile-direkt.at/7280390-mann-filter
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4011558044138,ok,product_page,200,MANN-FILTER HU 7020 z Ölfilter,9.96,1,9.96,9.96,,yes,https://www.teile-direkt.at/7624418-mann-filter
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4011558298500,ok,product_page,200,MANN-FILTER HU 615/3 x Ölfilter,8.72,1,8.72,8.72,,yes,https://www.teile-direkt.at/963119-mann-filter
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4040074147313,ok,product_page,200,MEYLE 116 050 0079/S Querlenker,66.96,1,66.96,66.96,,yes,https://www.teile-direkt.at/7996838-meyle
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4040074231302,ok,product_page,200,MEYLE 116 060 0063/HD Koppelstange,21.96,1,21.96,21.96,,yes,https://www.teile-direkt.at/8877898-meyle
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4100420037078,ok,product_page,200,LIQUI MOLY Top Tec 4200 3707,81.96,1,81.96,81.96,,yes,https://www.teile-direkt.at/2451906-liqui-moly
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4100420037092,ok,product_page,200,LIQUI MOLY Top Tec 4200 3709,760.96,1,760.96,760.96,,yes,https://www.teile-direkt.at/2451908-liqui-moly
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,4100420207815,ok,product_page,200,LIQUI MOLY Top Tec 6200 20781,101.48,1,101.48,101.48,,yes,https://www.teile-direkt.at/13480847-liqui-moly
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,5400608697513,ok,product_page,200,GATES KP55678XS-1 Wasserpumpe + Zahnriemensatz,211.72,1,211.72,211.72,,yes,https://www.teile-direkt.at/25371042-gates
+2026-12-09T10:15:00Z,teile-direkt.at,browser_assistant,7316577429971,ok,product_page,200,SKF VKMC 01278 Wasserpumpe + Zahnriemensatz,196.72,1,196.72,196.72,,yes,https://www.teile-direkt.at/12273288-skf
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,8020584018286,ok,product_page,200,BREMBO Prime 09.9772.11 Bremsscheibe,47.99,1,47.99,47.99,,yes,https://www.auto-doc.at/brembo/1657592
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,8020584024287,ok,product_page,200,BREMBO Prime 09.9145.11 Bremsscheibe,38.99,1,38.99,38.99,,yes,https://www.auto-doc.at/brembo/7005461
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,8020584031483,ok,product_page,200,BREMBO Prime 08.B413.11 Bremsscheibe,30.99,1,30.99,30.99,,yes,https://www.auto-doc.at/brembo/7278947
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,3165143614037,ok,product_page,200,BOSCH Aerotwin Retro 3 397 118 911 Wischblatt,24.99,1,24.99,24.99,,yes,https://www.auto-doc.at/bosch/1194314
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4047025144681,ok,product_page,200,BOSCH Aerotwin 3 397 007 863 Wischblatt,22.49,1,22.49,22.49,,yes,https://www.auto-doc.at/bosch/7282764
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4011558026776,ok,product_page,200,MANN-FILTER CUK 26 009 Innenraumfilter,16.49,1,16.49,16.49,,yes,https://www.auto-doc.at/mann-filter/7280390
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4011558044138,ok,product_page,200,MANN-FILTER HU 7020 z Ölfilter,10.49,1,10.49,10.49,,yes,https://www.auto-doc.at/mann-filter/7624418
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4011558298500,ok,product_page,200,MANN-FILTER HU 615/3 x Ölfilter,8.59,1,8.59,8.59,,yes,https://www.auto-doc.at/mann-filter/963119
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4040074147313,ok,product_page,200,MEYLE 116 050 0079/S Querlenker,52.99,1,52.99,52.99,,yes,https://www.auto-doc.at/meyle/7996838
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4040074231302,ok,product_page,200,MEYLE 116 060 0063/HD Koppelstange,19.49,1,19.49,19.49,,yes,https://www.auto-doc.at/meyle/8877898
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4100420037078,ok,product_page,200,LIQUI MOLY Top Tec 4200 3707,71.49,1,71.49,71.49,,yes,https://www.auto-doc.at/liqui-moly/2451906
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4100420037092,ok,product_page,200,LIQUI MOLY Top Tec 4200 3709,2139.93,1,2139.93,2139.93,,yes,https://www.auto-doc.at/liqui-moly/2451908
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,4100420207815,ok,product_page,200,LIQUI MOLY Top Tec 6200 20781,101.99,1,101.99,101.99,,yes,https://www.auto-doc.at/liqui-moly/13480847
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,5400608697513,ok,product_page,200,GATES KP55678XS-1 Wasserpumpe + Zahnriemensatz,212.99,1,212.99,212.99,,yes,https://www.auto-doc.at/gates/25371042
+2026-12-09T10:17:00Z,auto-doc.at,browser_assistant,7316577429971,ok,product_page,200,SKF VKMC 01278 Wasserpumpe + Zahnriemensatz,184.99,1,184.99,184.99,,yes,https://www.auto-doc.at/skf/12273288
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,8020584018286,ok,product_page,200,BREMBO Prime 09.9772.11 Bremsscheibe,47.78,1,47.78,47.78,,yes,https://www.pkwteile.at/brembo/1657592
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,8020584024287,ok,product_page,200,BREMBO Prime 09.9145.11 Bremsscheibe,38.98,1,38.98,38.98,,yes,https://www.pkwteile.at/brembo/7005461
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,8020584031483,ok,product_page,200,BREMBO Prime 08.B413.11 Bremsscheibe,30.58,1,30.58,30.58,,yes,https://www.pkwteile.at/brembo/7278947
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,3165143614037,ok,product_page,200,BOSCH Aerotwin Retro 3 397 118 911 Wischblatt,24.88,1,24.88,24.88,,yes,https://www.pkwteile.at/bosch/1194314
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4047025144681,ok,product_page,200,BOSCH Aerotwin 3 397 007 863 Wischblatt,22.28,1,22.28,22.28,,yes,https://www.pkwteile.at/bosch/7282764
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4011558026776,ok,product_page,200,MANN-FILTER CUK 26 009 Innenraumfilter,16.18,1,16.18,16.18,,yes,https://www.pkwteile.at/mann-filter/7280390
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4011558044138,ok,product_page,200,MANN-FILTER HU 7020 z Ölfilter,10.38,1,10.38,10.38,,yes,https://www.pkwteile.at/mann-filter/7624418
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4011558298500,ok,product_page,200,MANN-FILTER HU 615/3 x Ölfilter,8.58,1,8.58,8.58,,yes,https://www.pkwteile.at/mann-filter/963119
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4040074147313,ok,product_page,200,MEYLE 116 050 0079/S Querlenker,52.78,1,52.78,52.78,,yes,https://www.pkwteile.at/meyle/7996838
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4040074231302,ok,product_page,200,MEYLE 116 060 0063/HD Koppelstange,19.38,1,19.38,19.38,,yes,https://www.pkwteile.at/meyle/8877898
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4100420037078,ok,product_page,200,LIQUI MOLY Top Tec 4200 3707,71.38,1,71.38,71.38,,yes,https://www.pkwteile.at/liqui-moly/2451906
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4100420037092,ok,product_page,200,LIQUI MOLY Top Tec 4200 3709,760.78,1,760.78,760.78,,yes,https://www.pkwteile.at/liqui-moly/2451908
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,4100420207815,ok,product_page,200,LIQUI MOLY Top Tec 6200 20781,101.38,1,101.38,101.38,,yes,https://www.pkwteile.at/liqui-moly/13480847
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,5400608697513,ok,product_page,200,GATES KP55678XS-1 Wasserpumpe + Zahnriemensatz,212.98,1,212.98,212.98,,yes,https://www.pkwteile.at/gates/25371042
+2026-12-09T10:19:00Z,pkwteile.at,browser_assistant,7316577429971,ok,product_page,200,SKF VKMC 01278 Wasserpumpe + Zahnriemensatz,184.38,1,184.38,184.38,,yes,https://www.pkwteile.at/skf/12273288
