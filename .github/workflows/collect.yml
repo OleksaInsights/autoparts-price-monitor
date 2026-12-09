@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main             # always the newest files, e.g. product pages saved by the other job
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

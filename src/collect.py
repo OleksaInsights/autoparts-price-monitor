@@ -199,6 +199,12 @@ def collect_product(session, shop, product, url):
         if data["gtin"] != ean:
             row["status"] = "wrong_product"
             return row
+    elif row["ean_on_page"] == "no":
+        # No EAN anywhere on the page: accept only if the name shows our part number.
+        pn = compact(product["part_number"])
+        if not (len(pn) >= 4 and pn in compact(name)):
+            row["status"] = "wrong_product"
+            return row
     row["status"] = "ok" if set_price(row, data.get("price", ""), name) else "not_found"
     return row
 
