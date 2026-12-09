@@ -21,7 +21,8 @@ from datetime import datetime, timezone
 
 import requests
 
-from common import RAW_FILE, ROOT, compact, ean_is_valid, load_products, load_shops, parse_price
+from common import (RAW_FILE, ROOT, compact, ean_is_valid, load_products, load_shops,
+                    pack_quantity, parse_price)
 
 SERPER_URL = "https://google.serper.dev/shopping"
 OFFERS_FILE = ROOT / "data" / "google_shopping.csv"
@@ -48,6 +49,8 @@ OFFER_COLUMNS = ["run_time_utc", "ean", "query", "seller", "our_shop", "title", 
 
 def our_shop(seller):
     s = (seller or "").lower()
+    if s.startswith("ebay") or "amazon" in s:
+        return ""          # marketplace stores are not the shop's own price
     # check longer names first, so "autoteile-direkt" is not mistaken for "teile-direkt"
     for shop, names in sorted(SELLER_NAMES.items(), key=lambda kv: -max(len(n) for n in kv[1])):
         if any(n in s for n in names):
@@ -113,8 +116,10 @@ def main():
                            "price_eur": price if price is not None else "", "matches_part_number": matches,
                            "delivery": res.get("delivery", ""),
                            "link": res.get("product_link") or res.get("link", "")})
-            if shop and shop not in direct and price is not None and matches != "no":
-                status = "ok" if matches == "yes" else "ok_unverified"
+            # Only titles that show our part number count. "brand_only" titles turned out to be
+            # other products (brake sets, suspension kits) in the first real run, 9 Dec.
+            if shop and shop not in direct and price is not None and matches == "yes":
+                status = "ok"
                 # a verified offer always beats an unverified one; then the cheaper one wins
                 rank = (status != "ok", price)
                 if shop not in best or rank < best[shop]["_rank"]:
@@ -122,7 +127,8 @@ def main():
                                   "ean": p["ean"], "status": status, "matched_by": "google_shopping",
                                   "_rank": rank,
                                   "product_name": title, "price_text": res.get("price", ""),
-                                  "pack_qty": 1, "price_pack_eur": price, "price_eur": price,
+                                  "pack_qty": pack_quantity(title), "price_pack_eur": price,
+                                  "price_eur": round(price / pack_quantity(title), 2),
                                   "delivery_text": res.get("delivery", ""),
                                   "product_url": res.get("product_link") or res.get("link", "")}
         rows += best.values()
