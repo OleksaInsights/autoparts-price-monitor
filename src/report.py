@@ -90,12 +90,23 @@ def main():
     fig.savefig(DOCS / "price_index.png", dpi=120)
     plt.close(fig)
 
+    # 4b. Where each shop's latest prices come from (robot or Google Shopping)
+    source = ok.sort_values("run_time_utc").groupby(["shop", "ean"]).tail(1) \
+        .pivot_table(index="shop", columns="mode", values="ean", aggfunc="count", fill_value=0)
+    source = source.rename(columns={"search": "robot: search page", "product": "robot: product page",
+                                    "google_shopping": "Google Shopping"})
+    offers_file = ROOT / "data" / "google_shopping.csv"
+    offers = pd.read_csv(offers_file, dtype={"ean": str}) if offers_file.exists() else pd.DataFrame()
+
     # 5. Excel file
     excel = OUT / "latest_prices.xlsx"
     with pd.ExcelWriter(excel) as xl:
         table.reset_index().rename(columns={"ean": "EAN"}).to_excel(xl, sheet_name="Latest prices", index=False)
         changes.to_excel(xl, sheet_name="Changes since last run", index=False)
         coverage.to_excel(xl, sheet_name="Coverage last run")
+        source.to_excel(xl, sheet_name="Price source per shop")
+        if len(offers):
+            offers.to_excel(xl, sheet_name="All Google offers", index=False)
         df.assign(run_time_utc=df["run_time_utc"].dt.tz_localize(None)).to_excel(xl, sheet_name="All data", index=False)
 
     (DOCS / "latest_prices.xlsx").write_bytes(excel.read_bytes())   # downloadable from the dashboard
@@ -130,6 +141,9 @@ def main():
 <div class="wrap">{fmt(table.reset_index().rename(columns={'ean': 'EAN'}))}</div>
 <h2>Price index by shop</h2>
 <img src="price_index.png" alt="Price index by shop">
+<h2>Where the prices come from</h2>
+<p class="sub">Robot = our program reads the shop's own page. Google Shopping = offers the shop itself sends to Google, read through the SerpApi data service (used for shops that refuse robots).</p>
+<div class="wrap">{fmt(source)}</div>
 <h2>Data coverage in the last run</h2>
 <p class="sub">ok = price found · blocked/paused = shop refused our robot · no_product_page = product not found in that shop · robots_disallowed = page closed to robots</p>
 <div class="wrap">{fmt(coverage)}</div>

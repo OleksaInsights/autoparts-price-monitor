@@ -1,0 +1,140 @@
+"""Layer 2: prices from Google Shopping (via the SerpApi data service), once a day.
+
+Why: several shops refuse our robot (403 / bot check). Most shops send their prices to
+Google Shopping themselves. A data service returns, for one EAN, the offers Google shows
+(shop, price, link). Our robot never visits the shops that said no. Approved by the
+teacher as an alternative data source.
+
+Writes
+  data/google_shopping.csv  every offer Google shows (all sellers, for cross-checks)
+  data/raw_prices.csv       one row per (our shop, EAN) for shops we cannot read directly
+  data/serpapi_usage.json   searches used per month (stays inside the free plan)
+
+Run:  SERPAPI_KEY=... python src/shopping.py
+"""
+import csv
+import json
+import os
+import time
+from datetime import datetime, timezone
+
+import requests
+
+from common import RAW_FILE, ROOT, compact, ean_is_valid, load_products, load_shops, parse_price
+
+SERPAPI_URL = "https://serpapi.com/search.json"
+OFFERS_FILE = ROOT / "data" / "google_shopping.csv"
+USAGE_FILE = ROOT / "data" / "serpapi_usage.json"
+MONTHLY_LIMIT = 240          # free plan has 250; keep a small reserve for tests
+PAUSE_SECONDS = 2
+
+# How Google names our competitors -> our shop name. Matched on the seller name, lower case.
+SELLER_NAMES = {
+    "auto-doc.at": ["autodoc", "auto-doc"],
+    "pkwteile.at": ["pkwteile"],
+    "teile-direkt.at": ["teile-direkt", "teile direkt"],
+    "autoersatzteile24.at": ["autoersatzteile24"],
+    "motointegrator.at": ["motointegrator"],
+    "tarostrade.at": ["taros"],
+    "kfzteile24.at": ["kfzteile24"],
+    "puch.at": ["puch"],
+    "atp-autoteile.at": ["atp-autoteile", "atp autoteile"],
+    "autoteile-direkt.at": ["autoteile-direkt", "autoteile direkt"],
+    "autoteile-store.at": ["autoteile-store", "autoteile store"],
+}
+OFFER_COLUMNS = ["run_time_utc", "ean", "query", "seller", "our_shop", "title", "price_text",
+                 "price_eur", "matches_part_number", "delivery", "link"]
+
+
+def our_shop(seller):
+    s = (seller or "").lower()
+    # check longer names first, so "autoteile-direkt" is not mistaken for "teile-direkt"
+    for shop, names in sorted(SELLER_NAMES.items(), key=lambda kv: -max(len(n) for n in kv[1])):
+        if any(n in s for n in names):
+            return shop
+    return ""
+
+
+def load_usage():
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    data = json.loads(USAGE_FILE.read_text(encoding="utf-8")) if USAGE_FILE.exists() else {}
+    return data, month
+
+
+def google_shopping(query, key):
+    r = requests.get(SERPAPI_URL, timeout=60, params={
+        "engine": "google_shopping", "q": query, "gl": "at", "hl": "de",
+        "google_domain": "google.at", "location": "Austria", "api_key": key})
+    r.raise_for_status()
+    js = r.json()
+    if js.get("error") and "hasn't returned any results" not in js["error"]:
+        raise RuntimeError(js["error"])
+    return js.get("shopping_results", []) + js.get("inline_shopping_results", [])
+
+
+def main():
+    key = os.environ.get("SERPAPI_KEY")
+    if not key:
+        raise SystemExit("SERPAPI_KEY is missing (add it as a GitHub secret)")
+    usage, month = load_usage()
+    products = [p for p in load_products() if ean_is_valid(p["ean"]) or p["part_number"]]
+    if usage.get(month, 0) + len(products) > MONTHLY_LIMIT:
+        print(f"Monthly budget reached ({usage.get(month, 0)} of {MONTHLY_LIMIT}) - no searches today")
+        return
+
+    # Only shops we cannot read directly get their Google price into raw_prices.csv.
+    direct = {s["name"] for s in load_shops() if s.get("mode") == "search"}
+    run_time = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    offers, rows = [], []
+
+    for p in products:
+        query = p["ean"] if ean_is_valid(p["ean"]) else f'{p["brand"]} {p["part_number"]}'
+        try:
+            results = google_shopping(query, key)
+        except (requests.RequestException, RuntimeError) as e:
+            print(f"{p['ean']}: SerpApi error {e}")
+            results = []
+        usage[month] = usage.get(month, 0) + 1
+        pn = compact(p["part_number"])
+        best = {}                                   # cheapest matching offer per our shop
+        for res in results:
+            seller = res.get("source") or res.get("seller") or ""
+            title = res.get("title", "")
+            price = res.get("extracted_price")
+            if price is None:
+                price = parse_price(res.get("price"))
+            matches = "yes" if (pn and pn in compact(title)) else ("unknown" if not pn else "no")
+            shop = our_shop(seller)
+            offers.append({"run_time_utc": run_time, "ean": p["ean"], "query": query, "seller": seller,
+                           "our_shop": shop, "title": title, "price_text": res.get("price", ""),
+                           "price_eur": price if price is not None else "", "matches_part_number": matches,
+                           "delivery": res.get("delivery", ""),
+                           "link": res.get("product_link") or res.get("link", "")})
+            if shop and shop not in direct and price is not None and matches != "no":
+                if shop not in best or price < best[shop]["price_eur"]:
+                    best[shop] = {"run_time_utc": run_time, "shop": shop, "mode": "google_shopping",
+                                  "ean": p["ean"], "status": "ok", "matched_by": "google_shopping",
+                                  "product_name": title, "price_text": res.get("price", ""),
+                                  "pack_qty": 1, "price_pack_eur": price, "price_eur": price,
+                                  "delivery_text": res.get("delivery", ""),
+                                  "product_url": res.get("product_link") or res.get("link", "")}
+        rows += best.values()
+        print(f"{p['ean']}: {len(results)} offers, our shops: {', '.join(sorted(best)) or '-'}")
+        time.sleep(PAUSE_SECONDS)
+
+    USAGE_FILE.write_text(json.dumps(usage, indent=2), encoding="utf-8")
+    new = not OFFERS_FILE.exists()
+    with OFFERS_FILE.open("a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=OFFER_COLUMNS)
+        if new:
+            w.writeheader()
+        w.writerows(offers)
+    if rows:
+        from collect import save_rows                # same file format as the robot
+        save_rows(rows)
+    print(f"Saved {len(offers)} offers; {len(rows)} prices for shops we cannot read directly. "
+          f"SerpApi searches this month: {usage[month]}")
+
+
+if __name__ == "__main__":
+    main()

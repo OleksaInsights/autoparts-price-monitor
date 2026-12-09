@@ -1,0 +1,39 @@
+name: Google Shopping prices
+
+on:
+  schedule:
+    - cron: "37 8 * * *"     # 08:37 UTC = 09:37 Vienna, once a day (fits the free SerpApi plan)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: repo-write
+
+jobs:
+  shopping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main             # always the newest files
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install libraries
+        run: pip install -r requirements.txt
+      - name: Get Google Shopping offers
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python src/shopping.py
+      - name: Build dashboard and Excel
+        run: python src/report.py
+      - name: Save results to the repo
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data docs output
+          git commit -m "Google Shopping $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Nothing new to save"
+          git pull --rebase
+          git push
