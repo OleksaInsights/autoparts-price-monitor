@@ -1,7 +1,7 @@
 # Auto-parts price monitor (Austria)
 
 Business Programming, Option C – automated market price comparison.
-Collects the prices of 18 car parts (by EAN) from 11 Austrian online shops twice a day,
+Collects the prices of 18 car parts (by EAN) from 10 Austrian online shops twice a day,
 fully automatically, and publishes a dashboard and an Excel file for the pricing manager.
 
 ## How it works
@@ -47,7 +47,7 @@ python src/report.py
 ## Files
 
 - `config/eans.csv` – the 18 EANs with brand and manufacturer part number (used when a shop's EAN search finds nothing)
-- `config/shops.json` – the 11 shops: search mode with CSS selectors, or product mode
+- `config/shops.json` – the 10 shops: search mode with CSS selectors, or product mode
 - `config/product_urls.csv` – product page per shop and EAN (written by discover.py)
 - `data/raw_prices.csv` – every observation (status explains missing prices)
 - `data/blocked_until.json` – shops paused after a block

@@ -38,7 +38,6 @@ SELLER_NAMES = {
     "motointegrator.at": ["motointegrator"],
     "tarostrade.at": ["taros"],
     "kfzteile24.at": ["kfzteile24"],
-    "puch.at": ["puch"],
     "atp-autoteile.at": ["atp-autoteile", "atp autoteile"],
     "autoteile-direkt.at": ["autoteile-direkt", "autoteile direkt"],
     "autoteile-store.at": ["autoteile-store", "autoteile store"],

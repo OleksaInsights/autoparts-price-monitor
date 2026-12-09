@@ -8,6 +8,5 @@
   {"name": "autoersatzteile24.at", "mode": "product", "base_url": "https://www.autoersatzteile24.at", "group": "autodoc", "url_template": "https://www.autoersatzteile24.at/{article_id}-{brand}", "enabled": true},
   {"name": "tarostrade.at", "mode": "product", "base_url": "https://www.tarostrade.at", "enabled": true},
   {"name": "motointegrator.at", "mode": "product", "base_url": "https://www.motointegrator.at", "enabled": true},
-  {"name": "kfzteile24.at", "mode": "product", "base_url": "https://www.kfzteile24.at", "enabled": true},
-  {"name": "puch.at", "mode": "product", "base_url": "https://www.puch.at", "enabled": true}
+  {"name": "kfzteile24.at", "mode": "product", "base_url": "https://www.kfzteile24.at", "enabled": true}
 ]
