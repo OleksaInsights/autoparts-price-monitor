@@ -989,3 +989,15 @@ run_time_utc,shop,mode,ean,status,matched_by,http_status,product_name,price_text
 2026-12-09T09:03:54Z,puch.at,product,5400608697513,no_product_page,,,,,,,,,,
 2026-12-09T09:03:54Z,puch.at,product,5414465463372,no_product_page,,,,,,,,,,
 2026-12-09T09:03:54Z,puch.at,product,7316577429971,no_product_page,,,,,,,,,,
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,8020584018286,ok,product_page,200,Bremsscheibe BREMBO 09.9772.11,51.99,1,51.99,51.99,InStock,yes,https://www.autoersatzteile24.at/1657592-brembo
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,8020584024287,ok,product_page,200,Bremsscheibe BREMBO 09.9145.11,43.49,1,43.49,43.49,InStock,yes,https://www.autoersatzteile24.at/7005461-brembo
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,8020584031483,ok,product_page,200,Bremsscheibe BREMBO 08.B413.11,33.49,1,33.49,33.49,InStock,yes,https://www.autoersatzteile24.at/7278947-brembo
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,3165143614037,ok,product_page,200,"Wischblatt, Scheibenwischer BOSCH 3 397 118 911",24.99,1,24.99,24.99,InStock,yes,https://www.autoersatzteile24.at/1194314-bosch
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,4047025144681,ok,product_page,200,"Wischblatt, Scheibenwischer BOSCH 3 397 007 863",22.49,1,22.49,22.49,InStock,yes,https://www.autoersatzteile24.at/7282764-bosch
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,4011558026776,ok,product_page,200,Innenraumfilter MANN-FILTER CUK 26 009,15.99,1,15.99,15.99,InStock,yes,https://www.autoersatzteile24.at/7280390-mann-filter
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,4011558044138,ok,product_page,200,Ölfilter MANN-FILTER HU 7020 z,9.99,1,9.99,9.99,InStock,yes,https://www.autoersatzteile24.at/7624418-mann-filter
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,4011558298500,ok,product_page,200,Ölfilter MANN-FILTER HU 615/3 x,8.99,1,8.99,8.99,InStock,yes,https://www.autoersatzteile24.at/963119-mann-filter
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,4040074231302,ok,product_page,200,Koppelstange MEYLE 116 060 0063/HD,21.99,1,21.99,21.99,InStock,yes,https://www.autoersatzteile24.at/8877898-meyle
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,4100420037092,ok,product_page,200,Motoröl LIQUI MOLY 3709,760.99,1,760.99,760.99,OutOfStock,yes,https://www.autoersatzteile24.at/2451908-liqui-moly
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,5400608697513,ok,product_page,200,Wasserpumpe + Zahnriemensatz GATES KP55678XS-1,211.99,1,211.99,211.99,InStock,yes,https://www.autoersatzteile24.at/25371042-gates
+2026-12-09T09:45:00Z,autoersatzteile24.at,browser_assistant,5414465463372,ok,product_page,200,Wasserpumpe + Zahnriemensatz GATES KP25649XS-1,148.99,1,148.99,148.99,InStock,yes,https://www.autoersatzteile24.at/7898698-gates
