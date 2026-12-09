@@ -13,7 +13,7 @@
  img{max-width:100%;height:auto}
 </style></head><body>
 <h1>Auto-parts price monitor</h1>
-<p class="sub">Last update: 08.12.2026 23:07 (Vienna time) · 16 products · 3 shops with prices · Prices incl. 20% VAT, without shipping</p>
+<p class="sub">Last update: 09.12.2026 10:03 (Vienna time) · 16 products · 3 shops with prices · Prices incl. 20% VAT, without shipping</p>
 <div class="kpis">
  <div class="kpi">Price changes since last run<b>0</b></div>
  <div class="kpi">Average spread cheapest vs. dearest<b>42.6%</b></div>
@@ -257,13 +257,19 @@
   <thead>
     <tr style="text-align: right;">
       <th>status</th>
+      <th>blocked</th>
+      <th>error: ConnectionError</th>
       <th>invalid_ean</th>
       <th>no_product_page</th>
       <th>not_found</th>
       <th>ok</th>
+      <th>paused_after_block</th>
     </tr>
     <tr>
       <th>shop</th>
+      <th></th>
+      <th></th>
+      <th></th>
       <th></th>
       <th></th>
       <th></th>
@@ -273,80 +279,113 @@
   <tbody>
     <tr>
       <th>atp-autoteile.at</th>
+      <td>0</td>
+      <td>0</td>
       <td>1</td>
       <td>0</td>
       <td>1</td>
       <td>16</td>
+      <td>0</td>
     </tr>
     <tr>
       <th>auto-doc.at</th>
+      <td>1</td>
       <td>0</td>
-      <td>18</td>
       <td>0</td>
       <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>17</td>
     </tr>
     <tr>
       <th>autoersatzteile24.at</th>
+      <td>1</td>
       <td>0</td>
-      <td>18</td>
       <td>0</td>
       <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>17</td>
     </tr>
     <tr>
       <th>autoteile-direkt.at</th>
+      <td>0</td>
+      <td>1</td>
       <td>1</td>
       <td>0</td>
       <td>2</td>
-      <td>15</td>
+      <td>14</td>
+      <td>0</td>
     </tr>
     <tr>
       <th>autoteile-store.at</th>
+      <td>0</td>
+      <td>0</td>
       <td>1</td>
       <td>0</td>
       <td>1</td>
       <td>16</td>
+      <td>0</td>
     </tr>
     <tr>
       <th>kfzteile24.at</th>
       <td>0</td>
+      <td>0</td>
+      <td>0</td>
       <td>18</td>
+      <td>0</td>
       <td>0</td>
       <td>0</td>
     </tr>
     <tr>
       <th>motointegrator.at</th>
+      <td>1</td>
       <td>0</td>
-      <td>18</td>
+      <td>0</td>
+      <td>3</td>
       <td>0</td>
       <td>0</td>
+      <td>14</td>
     </tr>
     <tr>
       <th>pkwteile.at</th>
+      <td>1</td>
       <td>0</td>
-      <td>18</td>
       <td>0</td>
       <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>17</td>
     </tr>
     <tr>
       <th>puch.at</th>
       <td>0</td>
+      <td>0</td>
+      <td>0</td>
       <td>18</td>
+      <td>0</td>
       <td>0</td>
       <td>0</td>
     </tr>
     <tr>
       <th>tarostrade.at</th>
       <td>0</td>
+      <td>0</td>
+      <td>0</td>
       <td>18</td>
+      <td>0</td>
       <td>0</td>
       <td>0</td>
     </tr>
     <tr>
       <th>teile-direkt.at</th>
+      <td>1</td>
       <td>0</td>
-      <td>18</td>
       <td>0</td>
       <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>17</td>
     </tr>
   </tbody>
 </table></div>
