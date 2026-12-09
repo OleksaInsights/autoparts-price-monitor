@@ -8,7 +8,9 @@ on:
 permissions:
   contents: write
 
-concurrency: repo-write
+concurrency:
+  group: ${{ github.workflow }}   # one run per workflow at a time; workflows no longer cancel each other
+  cancel-in-progress: false
 
 jobs:
   shopping:
@@ -35,5 +37,9 @@ jobs:
           git config user.email "price-bot@users.noreply.github.com"
           git add data docs output
           git commit -m "Google Shopping $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Nothing new to save"
-          git pull --rebase
-          git push
+          # Other workflows may have saved data meanwhile: merge and retry (CSV rows are merged line by line).
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
