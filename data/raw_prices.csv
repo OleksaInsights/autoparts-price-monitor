@@ -5637,3 +5637,8 @@ run_time_utc,shop,mode,ean,status,matched_by,http_status,product_name,price_text
 2026-12-17T17:33:19Z,kfzteile24.at,product,5400608697513,no_product_page,,,,,,,,,,
 2026-12-17T17:33:19Z,kfzteile24.at,product,5414465463372,no_product_page,,,,,,,,,,
 2026-12-17T17:33:19Z,kfzteile24.at,product,7316577429971,no_product_page,,,,,,,,,,
+2026-12-17T18:09:44Z,W+S Autoteile,google_shopping,4040074091012,ok,google_shopping,,MEYLE 100 610 0014/HD Lagerung,"€ 58,95",1,58.95,58.95,,,"https://www.google.com/search?ibp=oshop&q=MEYLE+100+610+0014%2FHD&prds=localAnnotatedOfferId:1,catalogid:17952648695053594469,gpcid:801857429634858208,pvo:2,pvt:hg&gl=at&udm=28&pvorigin=2"
+2026-12-17T18:09:44Z,W+S Autoteile,google_shopping,4011558044138,ok,google_shopping,,2x MANN HU7020z Ölfilter + Schraube für VW Golf 6 7 Passat B8 T6 A3 A4 A5 A6 1.6/2.0 TDI,"€ 20,95",2,20.95,10.47,,,
+2026-12-17T18:09:44Z,amazon.de,google_shopping,4011558044138,ok,google_shopping,,MANN-FILTER Ölfilter hu 7020 z,"€ 9,31",1,9.31,9.31,,,"https://www.google.com/search?ibp=oshop&q=MANN-FILTER+HU+7020+z&prds=localAnnotatedOfferId:1,catalogid:11051140600265596783,gpcid:9560699936223481031,pvo:2,pvt:hg&gl=at&udm=28&pvorigin=2"
+2026-12-17T18:09:44Z,W+S Autoteile,google_shopping,4100420037078,ok,google_shopping,,5L Liqui Moly 3707 TOP TEC 4200 5W30 NEW GEN Motoröl + MANN Ölfilter für Audi 1.6/2.0 TDI,"€ 59,95",1,59.95,59.95,,,
+2026-12-17T18:09:44Z,amazon.de,google_shopping,3165143614037,ok,google_shopping,,Scheibenwischer Bosch 3 397 118 911,"€ 20,41",1,20.41,20.41,,,"https://www.google.com/search?ibp=oshop&q=BOSCH+3+397+118+911&prds=localAnnotatedOfferId:1,catalogid:2301433609730820287,gpcid:824939815812062424,pvo:2,pvt:hg&gl=at&udm=28&pvorigin=2"
